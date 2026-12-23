@@ -7,16 +7,21 @@
   <meta name="description" content="100% async Web3 documentation desk. 48h turnaround on tokenomics clarity, litepapers, and investor briefs. 50/50 USDC/USDT." />
   <style>
     :root {
-      --bg: #070b10;
-      --surface: #0d141d;
-      --surface-2: #121c28;
+      --bg: #06090e;
+      --surface: #0c131c;
+      --surface-2: #111b27;
+      --surface-3: #172434;
       --line: rgba(148, 163, 184, 0.16);
-      --text: #e6edf5;
-      --muted: #93a4b8;
-      --accent: #18b8c4;
-      --accent-ink: #041014;
-      --radius: 14px;
-      --max: 1080px;
+      --line-strong: rgba(34, 211, 238, 0.42);
+      --text: #eaf1f8;
+      --muted: #94a6ba;
+      --accent: #19c2d0;
+      --accent-2: #38bdf8;
+      --accent-ink: #041015;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --radius: 16px;
+      --max: 1120px;
     }
 
     * { box-sizing: border-box; }
@@ -25,7 +30,8 @@
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(920px 440px at 50% -10%, rgba(24, 184, 196, 0.15), transparent 60%),
+        radial-gradient(1000px 480px at 50% -12%, rgba(25, 194, 208, 0.18), transparent 62%),
+        radial-gradient(700px 360px at 88% 18%, rgba(56, 189, 248, 0.08), transparent 60%),
         var(--bg);
       color: var(--text);
       line-height: 1.55;
@@ -35,17 +41,15 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; color: inherit; }
 
-    .wrap {
-      width: min(var(--max), calc(100% - 32px));
-      margin: 0 auto;
-    }
+    .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 11, 16, 0.86);
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 9, 14, 0.86);
       border-bottom: 1px solid var(--line);
     }
     .nav {
@@ -54,22 +58,48 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 0;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      font-size: 0.95rem;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      font-size: 0.96rem;
     }
     .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       object-fit: cover;
       border: 1px solid var(--line);
       background: var(--surface-2);
+    }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -78,69 +108,161 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 14px;
-      border-radius: 10px;
+      padding: 10px 15px;
+      border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 650;
       font-size: 0.9rem;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
     }
-    .btn:hover { border-color: rgba(24, 184, 196, 0.55); transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-    .btn-primary:hover { background: #26cad6; }
+    .btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-ink);
+      border-color: transparent;
+      font-weight: 750;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
 
-    .hero { padding: 52px 0 34px; display: grid; gap: 22px; }
+    /* Hero */
+    .hero {
+      padding: 54px 0 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+    .hero-main { display: grid; gap: 18px; align-content: start; }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       width: fit-content;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(24, 184, 196, 0.35);
-      background: rgba(24, 184, 196, 0.08);
-      color: #8beaf1;
+      border: 1px solid var(--line-strong);
+      background: rgba(25, 194, 208, 0.1);
+      color: #99f1f7;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 650;
     }
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 4.6vw, 3.25rem);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      max-width: 19ch;
+      font-size: clamp(2.1rem, 4.7vw, 3.35rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
     }
-    .lead { margin: 0; color: var(--muted); max-width: 64ch; font-size: 1.04rem; }
+    .lead { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 58ch; }
     .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .kpis {
+    .hero-aside {
+      background: linear-gradient(180deg, rgba(17, 27, 39, 0.95), rgba(12, 19, 28, 0.95));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      align-content: space-between;
+    }
+    .sla-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+    .sla-row strong { color: #a5f3fc; }
+
+    .kpis {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 16px 18px;
     }
-    .kpi strong { display: block; font-size: 1.18rem; }
-    .kpi span { color: var(--muted); font-size: 0.86rem; }
+    .kpi strong { display: block; font-size: 1.22rem; }
+    .kpi span { color: var(--muted); font-size: 0.85rem; }
 
-    section { padding: 34px 0; }
+    section { padding: 38px 0; }
     .sec-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    h2 { margin: 0; font-size: 1.45rem; letter-spacing: -0.015em; }
+    h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
     .sec-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
 
+    /* Interactive Before/After Stage */
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .compare-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .compare-controls label { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--muted); flex: 1; min-width: 220px; }
+    .compare-controls input[type="range"] { flex: 1; accent-color: var(--accent); cursor: ew-resize; }
+    .compare-stage {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #05080d;
+      min-height: 280px;
+    }
+    .compare-stage img {
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      display: block;
+    }
+    .compare-overlay {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      border-right: 2px solid var(--accent);
+      background: rgba(6, 9, 14, 0.72);
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+    .compare-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(6, 9, 14, 0.85);
+      border: 1px solid var(--line-strong);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #a5f3fc;
+    }
+
+    /* Tabs & Inspector */
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab {
       padding: 9px 14px;
@@ -149,15 +271,14 @@
       background: var(--surface);
       color: var(--muted);
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 650;
       font-size: 0.9rem;
     }
     .tab[aria-selected="true"] {
-      background: rgba(24, 184, 196, 0.15);
+      background: rgba(25, 194, 208, 0.16);
       border-color: var(--accent);
       color: var(--text);
     }
-
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -175,57 +296,24 @@
       background: var(--surface-2);
       font-size: 0.86rem;
     }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #9cecf2; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #9cf0f6; }
     .tag {
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
-      background: rgba(24, 184, 196, 0.14);
-      color: #8beaf1;
+      background: rgba(25, 194, 208, 0.15);
+      color: #99f1f7;
       font-weight: 700;
       font-size: 0.74rem;
       letter-spacing: 0.06em;
     }
     .panel-body { padding: 20px; display: grid; gap: 16px; }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .metric {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .metric { background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; }
     .metric strong { font-size: 1.25rem; color: var(--accent); display: block; }
     .metric span { color: var(--muted); font-size: 0.84rem; }
 
-    .artifact-img, .svg-visual {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #05080c;
-      cursor: zoom-in;
-    }
-    .artifact-img { max-height: 540px; object-fit: contain; }
-    .svg-visual { display: block; height: auto; }
-
-    .fallback-box {
-      padding: 18px;
-      border-radius: 10px;
-      border: 1px dashed rgba(24, 184, 196, 0.45);
-      background: rgba(24, 184, 196, 0.06);
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Visual Proof Gallery */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
+    /* Visual Proof Grid */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
     .shot {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -233,41 +321,42 @@
       padding: 14px;
       display: grid;
       gap: 10px;
+      transition: border-color 0.16s ease;
     }
-    .shot-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
+    .shot:hover { border-color: var(--line-strong); }
+    .shot-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.83rem; color: var(--muted); }
+    .shot-meta strong { color: var(--text); font-size: 0.94rem; }
+    .svg-visual, .shot img {
+      width: 100%;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #05080d;
+      cursor: zoom-in;
+      display: block;
+    }
+    .shot img { max-height: 290px; object-fit: contain; }
+    .fallback-box {
+      padding: 18px;
+      border-radius: 11px;
+      border: 1px dashed var(--line-strong);
+      background: rgba(25, 194, 208, 0.06);
       color: var(--muted);
+      font-size: 0.9rem;
     }
-    .shot-meta strong { color: var(--text); font-size: 0.95rem; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
+    /* Builder & Readiness Checklist */
+    .builder { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
       display: grid;
-      gap: 8px;
+      gap: 12px;
+      align-content: start;
     }
-    .kicker { color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; }
-    .card h3 { margin: 0; font-size: 1.08rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-
-    .builder {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-    }
-    .field { display: grid; gap: 6px; margin-bottom: 12px; }
-    .field label { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 0.85rem; color: var(--muted); font-weight: 650; }
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 10px 12px;
@@ -275,16 +364,19 @@
       border: 1px solid var(--line);
       background: var(--bg);
     }
-    .summary-box {
+    .checklist { display: grid; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
       background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      white-space: pre-wrap;
-      color: #cfe0f0;
+      font-size: 0.88rem;
+      cursor: pointer;
     }
+    .check-item input { accent-color: var(--accent); }
     .split-row {
       display: flex;
       justify-content: space-between;
@@ -294,10 +386,20 @@
       font-size: 0.92rem;
     }
     .split-row:last-of-type { border-bottom: 0; }
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+      color: #d6e6f5;
+    }
 
     footer {
-      margin-top: 40px;
-      padding: 24px 0 38px;
+      margin-top: 44px;
+      padding: 24px 0 40px;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 0.88rem;
@@ -310,32 +412,32 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 70;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(3, 6, 10, 0.92);
+      background: rgba(3, 6, 10, 0.93);
     }
     .lightbox.open { display: flex; }
-    .lightbox-stage { max-width: 960px; width: 100%; }
+    .lightbox-stage { max-width: 980px; width: 100%; display: grid; gap: 10px; }
     .lightbox-stage img, .lightbox-stage svg {
       width: 100%;
-      max-height: 88vh;
+      max-height: 86vh;
       object-fit: contain;
       border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #05080c;
+      border: 1px solid var(--line-strong);
+      background: #05080d;
     }
 
     .toast {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      z-index: 70;
-      padding: 11px 15px;
-      border-radius: 10px;
-      background: var(--surface-2);
+      z-index: 80;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: var(--surface-3);
       border: 1px solid var(--accent);
       color: var(--text);
       font-size: 0.88rem;
@@ -354,6 +456,7 @@
         <img src="logo-vd.jpg" alt="Veridraft logo" onerror="this.style.display='none'" />
         <span>VERIDRAFT</span>
       </a>
+      <span class="status-dot">ASYNC DESK ONLINE · 48H SLA</span>
       <div class="nav-actions">
         <button class="btn" type="button" id="copyEmailBtn">Copy Email</button>
         <a class="btn btn-primary" href="#brief">Start Async Brief</a>
@@ -363,20 +466,64 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <div class="pill">100% Async · Zero Calls · White-Label Ready</div>
-      <h1>Raw Web3 notes turned into investor-grade briefs in 48h.</h1>
-      <p class="lead">
-        No meetings, no time-zone friction, no attribution required. Send rough docs, audits, or token models—receive structured briefs, risk matrices, and decks ready for partners.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#brief">Configure 48h Brief</a>
-        <a class="btn" href="#gallery">Visual Proof Gallery</a>
+      <div class="hero-main">
+        <div class="pill">100% Async · Zero Calls · White-Label Execution</div>
+        <h1>Structured Web3 briefs &amp; investor narratives in 48 hours.</h1>
+        <p class="lead">
+          No live calls, no calendar coordination, no public attribution. Send raw docs, token spreadsheets, or audit notes—receive executive briefs, risk matrices, and IC-ready decks.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#brief">Build Async Brief</a>
+          <a class="btn" href="#gallery">Inspect 6 Visual Proofs</a>
+        </div>
       </div>
+
+      <aside class="hero-aside" aria-label="Operating terms">
+        <div>
+          <div class="mono" style="font-size:0.78rem;margin-bottom:6px">OPERATING CONTRACT</div>
+          <h2 style="font-size:1.15rem">Predictable Async Terms</h2>
+        </div>
+        <div class="sla-row"><span>Communication</span><strong>100% Async</strong></div>
+        <div class="sla-row"><span>Turnaround</span><strong>48h Window</strong></div>
+        <div class="sla-row"><span>Settlement</span><strong>50 / 50 USDC·USDT</strong></div>
+        <div class="sla-row"><span>Attribution</span><strong>White-Label</strong></div>
+      </aside>
+
       <div class="kpis">
-        <div class="kpi"><strong>48 Hours</strong><span>Guaranteed async turnaround</span></div>
-        <div class="kpi"><strong>50 / 50 Split</strong><span>USDC / USDT (Base · Arbitrum · Solana)</span></div>
-        <div class="kpi"><strong>White-Label</strong><span>Zero public desk attribution</span></div>
-        <div class="kpi"><strong>veridraft@proton.me</strong><span>Direct async intake</span></div>
+        <div class="kpi"><strong>48 Hours</strong><span>From intake to structured handoff</span></div>
+        <div class="kpi"><strong>50% / 50%</strong><span>Upfront start · Final on delivery</span></div>
+        <div class="kpi"><strong>3 Rails</strong><span>Base · Arbitrum · Solana</span></div>
+        <div class="kpi"><strong>veridraft@proton.me</strong><span>Direct encrypted async desk</span></div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="sec-head">
+        <div>
+          <h2>Before / After Inspection</h2>
+          <p class="sec-sub">Drag the lens to compare raw draft inspection against the Veridraft visual proof.</p>
+        </div>
+        <button class="btn" type="button" id="openProofBtn">Open Fullscreen Proof</button>
+      </div>
+      <div class="compare-card">
+        <div class="compare-controls">
+          <label for="lensSlider">
+            <span>Lens Split: <strong id="lensVal">50%</strong></span>
+            <input id="lensSlider" type="range" min="0" max="100" value="50" />
+          </label>
+          <span class="mono">veridraft-before-after.jpg</span>
+        </div>
+        <div class="compare-stage" id="compareStage">
+          <img
+            id="proofImg"
+            src="veridraft-before-after.jpg"
+            alt="Veridraft Before and After brief transformation"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'fallback-box', textContent: 'Pending CDN cache: ensure veridraft-before-after.jpg is at repository root.' }))"
+          />
+          <div class="compare-overlay" id="compareOverlay">
+            <div class="compare-badge">RAW DRAFT LENS · UNSTRUCTURED</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -384,20 +531,19 @@
       <div class="sec-head">
         <div>
           <h2>Interactive Proof Inspector</h2>
-          <p class="sec-sub">Switch between the before/after board, risk matrix visual, and deck sequence visual.</p>
+          <p class="sec-sub">Switch between live visual artifacts with isolated IDs and zero brittle selectors.</p>
         </div>
       </div>
-
-      <div class="tabs" role="tablist" aria-label="Deliverable views">
-        <button class="tab" role="tab" aria-selected="true" data-tab="board">Before / After Board</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="tokenomics">Tokenomics Risk Visual</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="deck">Investor Deck Flow</button>
+      <div class="tabs" role="tablist" aria-label="Proof inspector tabs">
+        <button class="tab" role="tab" aria-selected="true" data-tab="pipeline">48h Pipeline</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="tokenomics">Tokenomics &amp; Vesting</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="deck">5-Slide IC Memo</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="escrow">50/50 Settlement</button>
       </div>
-
       <div class="panel">
         <div class="panel-top">
-          <span class="mono" id="tabFile">veridraft-before-after.jpg</span>
-          <span class="tag" id="tabTag">VISUAL PROOF</span>
+          <span class="mono" id="tabFile">async-pipeline.svg</span>
+          <span class="tag" id="tabTag">PROCESS PROOF</span>
         </div>
         <div class="panel-body" id="tabPanel"></div>
       </div>
@@ -406,122 +552,118 @@
     <section id="gallery">
       <div class="sec-head">
         <div>
-          <h2>Visual Evidence &amp; Operational Diagrams</h2>
-          <p class="sec-sub">Click any visual to inspect at full scale.</p>
+          <h2>Visual Proof Library</h2>
+          <p class="sec-sub">Click any diagram or board to inspect at full resolution.</p>
         </div>
       </div>
 
       <div class="gallery">
         <article class="shot">
           <div class="shot-meta"><strong>01 · Before / After Board</strong><span class="mono">veridraft-before-after.jpg</span></div>
-          <img
-            class="artifact-img"
-            src="veridraft-before-after.jpg"
-            alt="Veridraft Before and After brief transformation"
-            onclick="openLightboxFromImg(this)"
-            onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'fallback-box', textContent: 'Pending CDN cache: veridraft-before-after.jpg' }))"
-          />
+          <img src="veridraft-before-after.jpg" alt="Veridraft Before and After board" onclick="openLightboxImg(this.src, this.alt)" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'fallback-box', textContent: 'Pending CDN cache: veridraft-before-after.jpg' }))" />
         </article>
 
         <article class="shot">
           <div class="shot-meta"><strong>02 · 48h Async Pipeline</strong><span class="mono">async-pipeline.svg</span></div>
-          <svg class="svg-visual" viewBox="0 0 640 360" role="img" aria-label="48h async pipeline diagram" onclick="openLightboxFromSvg(this)">
-            <rect width="640" height="360" fill="#060a10" />
-            <text x="28" y="42" fill="#e6edf5" font-size="18" font-weight="700">48h Async Production Loop (Zero Calls)</text>
-            <rect x="28" y="84" width="175" height="110" rx="12" fill="#0e1722" stroke="#18b8c4" />
-            <text x="44" y="116" fill="#18b8c4" font-size="12" font-weight="700">HOUR 00–02</text>
-            <text x="44" y="142" fill="#e6edf5" font-size="15" font-weight="700">Intake &amp; 50% Escrow</text>
-            <text x="44" y="166" fill="#93a4b8" font-size="12">Docs + USDC/USDT</text>
-
-            <path d="M208 139 L236 139" stroke="#18b8c4" stroke-width="2.5" />
-
-            <rect x="240" y="84" width="175" height="110" rx="12" fill="#0e1722" stroke="#334155" />
-            <text x="256" y="116" fill="#8beaf1" font-size="12" font-weight="700">HOUR 02–36</text>
-            <text x="256" y="142" fill="#e6edf5" font-size="15" font-weight="700">Audit &amp; Synthesis</text>
-            <text x="256" y="166" fill="#93a4b8" font-size="12">Tokenomics + narrative</text>
-
-            <path d="M418 139 L446 139" stroke="#18b8c4" stroke-width="2.5" />
-
-            <rect x="450" y="84" width="162" height="110" rx="12" fill="#0e1722" stroke="#22c55e" />
-            <text x="466" y="116" fill="#4ade80" font-size="12" font-weight="700">HOUR 36–48</text>
-            <text x="466" y="142" fill="#e6edf5" font-size="15" font-weight="700">Final 50% Split</text>
-            <text x="466" y="166" fill="#93a4b8" font-size="12">White-label handoff</text>
-
-            <rect x="28" y="232" width="584" height="92" rx="12" fill="#0b121b" stroke="#1e293b" />
-            <text x="48" y="266" fill="#e6edf5" font-size="14" font-weight="700">Guarantees: No live syncs · NDAs respected · Editable source briefs</text>
-            <text x="48" y="294" fill="#93a4b8" font-size="12">Settlement rails: Base · Arbitrum · Solana (USDC / USDT) · Contact: veridraft@proton.me</text>
+          <svg id="svg-pipeline" class="svg-visual" viewBox="0 0 640 340" role="img" aria-label="48h async pipeline" onclick="openLightboxSvg('svg-pipeline')">
+            <rect width="640" height="340" fill="#060a10" />
+            <text x="26" y="40" fill="#eaf1f8" font-size="18" font-weight="700">48h Async Production Loop</text>
+            <rect x="26" y="76" width="180" height="114" rx="12" fill="#0e1722" stroke="#19c2d0" />
+            <text x="42" y="106" fill="#19c2d0" font-size="12" font-weight="700">00–02H · INTAKE</text>
+            <text x="42" y="134" fill="#eaf1f8" font-size="15" font-weight="700">Docs + 50% Split</text>
+            <text x="42" y="160" fill="#94a6ba" font-size="12">Async brief logged</text>
+            <rect x="230" y="76" width="180" height="114" rx="12" fill="#0e1722" stroke="#38bdf8" />
+            <text x="246" y="106" fill="#7dd3fc" font-size="12" font-weight="700">02–36H · SYNTHESIS</text>
+            <text x="246" y="134" fill="#eaf1f8" font-size="15" font-weight="700">Audit &amp; Framing</text>
+            <text x="246" y="160" fill="#94a6ba" font-size="12">Risks &amp; narrative</text>
+            <rect x="434" y="76" width="180" height="114" rx="12" fill="#0e1722" stroke="#22c55e" />
+            <text x="450" y="106" fill="#4ade80" font-size="12" font-weight="700">36–48H · HANDOFF</text>
+            <text x="450" y="134" fill="#eaf1f8" font-size="15" font-weight="700">Final 50% Split</text>
+            <text x="450" y="160" fill="#94a6ba" font-size="12">White-label files</text>
+            <rect x="26" y="220" width="588" height="90" rx="12" fill="#0b121c" stroke="#1e293b" />
+            <text x="44" y="255" fill="#eaf1f8" font-size="14" font-weight="700">Zero live calls · Editable handoff · NDA-safe</text>
+            <text x="44" y="283" fill="#94a6ba" font-size="12">Direct intake: veridraft@proton.me</text>
           </svg>
         </article>
 
         <article class="shot">
-          <div class="shot-meta"><strong>03 · Allocation &amp; Risk Bars</strong><span class="mono">tokenomics-bars.svg</span></div>
-          <svg class="svg-visual" viewBox="0 0 640 360" role="img" aria-label="Tokenomics allocation and risk chart" onclick="openLightboxFromSvg(this)">
-            <rect width="640" height="360" fill="#060a10" />
-            <text x="28" y="42" fill="#e6edf5" font-size="18" font-weight="700">Supply &amp; Unlock Pressure Snapshot</text>
-
-            <text x="28" y="96" fill="#cbd5e1" font-size="13">Ecosystem &amp; Incentives (45%)</text>
-            <rect x="28" y="106" width="450" height="22" rx="6" fill="#18b8c4" />
-
-            <text x="28" y="160" fill="#cbd5e1" font-size="13">Core Contributors (20% — 12m cliff)</text>
-            <rect x="28" y="170" width="200" height="22" rx="6" fill="#38bdf8" />
-
-            <text x="28" y="224" fill="#cbd5e1" font-size="13">Strategic / Seed (20% — staged vest)</text>
-            <rect x="28" y="234" width="200" height="22" rx="6" fill="#818cf8" />
-
-            <text x="28" y="288" fill="#cbd5e1" font-size="13">Liquidity &amp; MM (15% — TGE depth)</text>
-            <rect x="28" y="298" width="150" height="22" rx="6" fill="#22c55e" />
+          <div class="shot-meta"><strong>03 · Allocation &amp; Unlock Bars</strong><span class="mono">tokenomics-bars.svg</span></div>
+          <svg id="svg-tokenomics" class="svg-visual" viewBox="0 0 640 340" role="img" aria-label="Tokenomics allocation bars" onclick="openLightboxSvg('svg-tokenomics')">
+            <rect width="640" height="340" fill="#060a10" />
+            <text x="26" y="40" fill="#eaf1f8" font-size="18" font-weight="700">Supply &amp; Vesting Pressure Map</text>
+            <text x="26" y="88" fill="#cbd5e1" font-size="13">Ecosystem &amp; Incentives (45%)</text>
+            <rect x="26" y="98" width="460" height="22" rx="6" fill="#19c2d0" />
+            <text x="26" y="150" fill="#cbd5e1" font-size="13">Core Contributors (20% · 12m cliff)</text>
+            <rect x="26" y="160" width="205" height="22" rx="6" fill="#38bdf8" />
+            <text x="26" y="212" fill="#cbd5e1" font-size="13">Strategic / Seed (20% · staged vest)</text>
+            <rect x="26" y="222" width="205" height="22" rx="6" fill="#818cf8" />
+            <text x="26" y="274" fill="#cbd5e1" font-size="13">Liquidity &amp; MM (15% · TGE depth)</text>
+            <rect x="26" y="284" width="154" height="22" rx="6" fill="#22c55e" />
           </svg>
         </article>
 
         <article class="shot">
           <div class="shot-meta"><strong>04 · 5-Slide IC Memo Map</strong><span class="mono">deck-sequence.svg</span></div>
-          <svg class="svg-visual" viewBox="0 0 640 360" role="img" aria-label="Investor deck sequence diagram" onclick="openLightboxFromSvg(this)">
-            <rect width="640" height="360" fill="#060a10" />
-            <text x="28" y="42" fill="#e6edf5" font-size="18" font-weight="700">Investor Brief Architecture</text>
-            <g fill="#0e1722" stroke="#18b8c4">
-              <rect x="28" y="76" width="180" height="106" rx="10" />
-              <rect x="230" y="76" width="180" height="106" rx="10" />
-              <rect x="432" y="76" width="180" height="106" rx="10" />
-              <rect x="129" y="214" width="180" height="106" rx="10" />
-              <rect x="331" y="214" width="180" height="106" rx="10" />
+          <svg id="svg-deck" class="svg-visual" viewBox="0 0 640 340" role="img" aria-label="5-slide IC memo map" onclick="openLightboxSvg('svg-deck')">
+            <rect width="640" height="340" fill="#060a10" />
+            <text x="26" y="40" fill="#eaf1f8" font-size="18" font-weight="700">IC Narrative Architecture</text>
+            <g fill="#0e1722" stroke="#19c2d0">
+              <rect x="26" y="72" width="184" height="104" rx="10" />
+              <rect x="228" y="72" width="184" height="104" rx="10" />
+              <rect x="430" y="72" width="184" height="104" rx="10" />
+              <rect x="127" y="204" width="184" height="104" rx="10" />
+              <rect x="329" y="204" width="184" height="104" rx="10" />
             </g>
-            <text x="44" y="108" fill="#18b8c4" font-size="12" font-weight="700">01 · THESIS</text>
-            <text x="44" y="134" fill="#e6edf5" font-size="14">Wedge &amp; timing</text>
-            <text x="246" y="108" fill="#18b8c4" font-size="12" font-weight="700">02 · ICP</text>
-            <text x="246" y="134" fill="#e6edf5" font-size="14">Buyer urgency</text>
-            <text x="448" y="108" fill="#18b8c4" font-size="12" font-weight="700">03 · MECHANICS</text>
-            <text x="448" y="134" fill="#e6edf5" font-size="14">Sinks &amp; moat</text>
-            <text x="145" y="246" fill="#18b8c4" font-size="12" font-weight="700">04 · PROOF</text>
-            <text x="145" y="272" fill="#e6edf5" font-size="14">Metrics &amp; audits</text>
-            <text x="347" y="246" fill="#18b8c4" font-size="12" font-weight="700">05 · TERMS</text>
-            <text x="347" y="272" fill="#e6edf5" font-size="14">50/50 milestones</text>
+            <text x="42" y="102" fill="#19c2d0" font-size="12" font-weight="700">01 · THESIS</text>
+            <text x="42" y="130" fill="#eaf1f8" font-size="14">Wedge &amp; timing</text>
+            <text x="244" y="102" fill="#19c2d0" font-size="12" font-weight="700">02 · ICP</text>
+            <text x="244" y="130" fill="#eaf1f8" font-size="14">Buyer urgency</text>
+            <text x="446" y="102" fill="#19c2d0" font-size="12" font-weight="700">03 · MECHANICS</text>
+            <text x="446" y="130" fill="#eaf1f8" font-size="14">Sinks &amp; moat</text>
+            <text x="143" y="234" fill="#19c2d0" font-size="12" font-weight="700">04 · PROOF</text>
+            <text x="143" y="262" fill="#eaf1f8" font-size="14">Metrics &amp; audits</text>
+            <text x="345" y="234" fill="#19c2d0" font-size="12" font-weight="700">05 · TERMS</text>
+            <text x="345" y="262" fill="#eaf1f8" font-size="14">Milestone split</text>
           </svg>
         </article>
-      </div>
-    </section>
 
-    <section>
-      <div class="sec-head">
-        <div>
-          <h2>Core Async Scope</h2>
-          <p class="sec-sub">Scoped for protocols, founders, and advisory desks.</p>
-        </div>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <div class="kicker">DELIVERABLE 01</div>
-          <h3>Executive 1-Pagers &amp; Litepapers</h3>
-          <p>Condenses fragmented docs into crisp thesis, architecture, and partner-ready summaries.</p>
+        <article class="shot">
+          <div class="shot-meta"><strong>05 · 50/50 Settlement Rails</strong><span class="mono">escrow-rails.svg</span></div>
+          <svg id="svg-escrow" class="svg-visual" viewBox="0 0 640 340" role="img" aria-label="50/50 settlement rails" onclick="openLightboxSvg('svg-escrow')">
+            <rect width="640" height="340" fill="#060a10" />
+            <text x="26" y="40" fill="#eaf1f8" font-size="18" font-weight="700">Stablecoin Settlement Split</text>
+            <rect x="26" y="76" width="280" height="120" rx="12" fill="#0e1722" stroke="#19c2d0" />
+            <text x="44" y="112" fill="#19c2d0" font-size="13" font-weight="700">LEG 1 · 50% UPFRONT</text>
+            <text x="44" y="144" fill="#eaf1f8" font-size="22" font-weight="800">USDC / USDT</text>
+            <text x="44" y="172" fill="#94a6ba" font-size="12">Locks 48h desk slot</text>
+            <rect x="334" y="76" width="280" height="120" rx="12" fill="#0e1722" stroke="#22c55e" />
+            <text x="352" y="112" fill="#4ade80" font-size="13" font-weight="700">LEG 2 · 50% ON DELIVERY</text>
+            <text x="352" y="144" fill="#eaf1f8" font-size="22" font-weight="800">USDC / USDT</text>
+            <text x="352" y="172" fill="#94a6ba" font-size="12">Releases final source pack</text>
+            <rect x="26" y="224" width="588" height="82" rx="12" fill="#0b121c" stroke="#1e293b" />
+            <text x="44" y="260" fill="#cbd5e1" font-size="13">Supported chains: Base · Arbitrum · Solana</text>
+            <text x="44" y="286" fill="#94a6ba" font-size="12">Invoice reference included in every async brief</text>
+          </svg>
         </article>
-        <article class="card">
-          <div class="kicker">DELIVERABLE 02</div>
-          <h3>Tokenomics &amp; Vesting Audits</h3>
-          <p>Surfaces unlock cliffs, emission overhangs, sink durability, and liquidity risks.</p>
-        </article>
-        <article class="card">
-          <div class="kicker">DELIVERABLE 03</div>
-          <h3>Investor &amp; Grant Decks</h3>
-          <p>Narrative sequencing, KPI framing, and clean slide copy built for async review.</p>
+
+        <article class="shot">
+          <div class="shot-meta"><strong>06 · Risk Heatmap</strong><span class="mono">risk-matrix.svg</span></div>
+          <svg id="svg-risk" class="svg-visual" viewBox="0 0 640 340" role="img" aria-label="Tokenomics risk heatmap" onclick="openLightboxSvg('svg-risk')">
+            <rect width="640" height="340" fill="#060a10" />
+            <text x="26" y="40" fill="#eaf1f8" font-size="18" font-weight="700">Dilution vs. Liquidity Stress Matrix</text>
+            <rect x="26" y="74" width="184" height="106" rx="10" fill="rgba(34,197,94,0.14)" stroke="#22c55e" />
+            <text x="42" y="114" fill="#86efac" font-size="14" font-weight="700">Low Stress</text>
+            <text x="42" y="142" fill="#cbd5e1" font-size="12">Staged unlocks + sinks</text>
+            <rect x="228" y="74" width="184" height="106" rx="10" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" />
+            <text x="244" y="114" fill="#fcd34d" font-size="14" font-weight="700">Watchlist</text>
+            <text x="244" y="142" fill="#cbd5e1" font-size="12">Cliff clustering</text>
+            <rect x="430" y="74" width="184" height="106" rx="10" fill="rgba(239,68,68,0.14)" stroke="#ef4444" />
+            <text x="446" y="114" fill="#fca5a5" font-size="14" font-weight="700">Flagged</text>
+            <text x="446" y="142" fill="#cbd5e1" font-size="12">Unhedged TGE float</text>
+            <rect x="26" y="204" width="588" height="104" rx="12" fill="#0e1722" stroke="#19c2d0" />
+            <text x="44" y="242" fill="#eaf1f8" font-size="14" font-weight="700">Output: Executive mitigation notes + investor Q&amp;A armor</text>
+            <text x="44" y="272" fill="#94a6ba" font-size="12">Delivered in white-label format ready for data rooms</text>
+          </svg>
         </article>
       </div>
     </section>
@@ -529,15 +671,15 @@
     <section id="brief">
       <div class="sec-head">
         <div>
-          <h2>Async Brief &amp; Settlement Estimator</h2>
-          <p class="sec-sub">Estimate your 50/50 USDC/USDT split and copy a ready-to-send intake message.</p>
+          <h2>Async Brief Builder &amp; Readiness Check</h2>
+          <p class="sec-sub">Check what you already have, calculate the 50/50 split, and copy your intake brief.</p>
         </div>
       </div>
 
       <div class="builder">
         <form class="card" id="briefForm">
           <div class="field">
-            <label for="scope">Deliverable Scope</label>
+            <label for="scope">Deliverable Package</label>
             <select id="scope">
               <option value="1200">Executive Brief / Litepaper ($1,200)</option>
               <option value="1600">Tokenomics Clarity &amp; Risk Matrix ($1,600)</option>
@@ -552,20 +694,25 @@
               <option>Solana (USDC / USDT)</option>
             </select>
           </div>
+          <div class="checklist">
+            <label class="check-item"><input type="checkbox" class="ready-check" value="Raw docs/links ready" checked /> Raw docs or Notion links ready</label>
+            <label class="check-item"><input type="checkbox" class="ready-check" value="Token/vesting sheet attached" /> Tokenomics / vesting sheet ready</label>
+            <label class="check-item"><input type="checkbox" class="ready-check" value="White-label NDA required" /> White-label / NDA required</label>
+          </div>
           <div class="field">
-            <label for="notes">Context &amp; Links (Async)</label>
-            <textarea id="notes" rows="3" placeholder="Notion/doc links, target audience, key constraints..."></textarea>
+            <label for="notes">Target Audience &amp; Constraints</label>
+            <textarea id="notes" rows="3" placeholder="Seed investors, grant committee, key metrics to highlight..."></textarea>
           </div>
           <div class="hero-cta">
             <button class="btn btn-primary" type="button" id="copyBriefBtn">Copy Async Brief</button>
-            <a class="btn" id="mailtoBtn" href="mailto:veridraft@proton.me">Open Mail Client</a>
+            <a class="btn" id="mailtoBtn" href="mailto:veridraft@proton.me">Send via Proton Mail</a>
           </div>
         </form>
 
         <div class="card">
-          <div class="split-row"><span>Total Estimate</span><strong id="totalAmt">$1,200</strong></div>
-          <div class="split-row"><span>50% Upfront (Start)</span><strong id="halfAmt">$600</strong></div>
-          <div class="split-row"><span>50% On 48h Delivery</span><strong id="halfAmt2">$600</strong></div>
+          <div class="split-row"><span>Estimated Total</span><strong id="totalAmt">$1,200</strong></div>
+          <div class="split-row"><span>50% Upfront (Slot Lock)</span><strong id="halfAmt">$600</strong></div>
+          <div class="split-row"><span>50% On 48h Handoff</span><strong id="halfAmt2">$600</strong></div>
           <div class="summary-box" id="briefPreview"></div>
         </div>
       </div>
@@ -573,8 +720,8 @@
   </main>
 
   <footer class="wrap">
-    <div><strong>VERIDRAFT</strong> — White-Label Web3 Documentation Desk</div>
-    <div>Async-Only · USDC / USDT (Base · Arbitrum · Solana) · veridraft@proton.me</div>
+    <div><strong>VERIDRAFT</strong> — White-Label Async Web3 Documentation Desk</div>
+    <div>100% Async · USDC / USDT · veridraft@proton.me</div>
   </footer>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -585,50 +732,54 @@
   <script>
     const EMAIL = "veridraft@proton.me";
 
-    const TABS = {
-      board: {
-        file: "veridraft-before-after.jpg",
-        tag: "VISUAL PROOF",
-        kicker: "DELIVERABLE 01",
-        title: "Raw Notes to Investor-Ready 1-Pager",
-        desc: "Eliminates narrative drift, buried vesting risks, and 15-minute reads that stall partner diligence.",
-        m1: "96%",
-        m1Label: "Scan clarity score",
+    const INSPECTOR_TABS = {
+      pipeline: {
+        file: "async-pipeline.svg",
+        tag: "PROCESS PROOF",
+        kicker: "48H TURNAROUND",
+        title: "Zero-Call Async Production Loop",
+        desc: "Every handoff happens in writing with clear 50/50 milestones.",
+        m1: "0 calls",
+        m1Label: "Sync overhead",
         m2: "48h",
-        m2Label: "Async delivery window",
-        render: () => `
-          <img
-            class="artifact-img"
-            src="veridraft-before-after.jpg"
-            alt="Veridraft Before and After brief transformation"
-            onclick="openLightboxFromImg(this)"
-            onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'fallback-box', textContent: 'Image pending CDN propagation — verify veridraft-before-after.jpg at repository root.' }))"
-          />
-        `
+        m2Label: "Delivery SLA",
+        svgId: "svg-pipeline"
       },
       tokenomics: {
         file: "tokenomics-bars.svg",
-        tag: "LIVE SAMPLE",
-        kicker: "DELIVERABLE 02",
-        title: "Tokenomics Risk & Vesting Visual",
-        desc: "Structured overview of supply allocations, unlock cliffs, and mitigation notes.",
-        m1: "94%",
-        m1Label: "Dilution risk coverage",
-        m2: "98%",
-        m2Label: "Model consistency",
-        render: () => document.querySelectorAll(".svg-visual")[1].outerHTML
+        tag: "TOKENOMICS PROOF",
+        kicker: "SUPPLY AUDIT",
+        title: "Allocation & Vesting Pressure",
+        desc: "Surfaces cliff clusters and emission pacing before partner review.",
+        m1: "4 buckets",
+        m1Label: "Mapped supply",
+        m2: "100%",
+        m2Label: "Schedule clarity",
+        svgId: "svg-tokenomics"
       },
       deck: {
         file: "deck-sequence.svg",
         tag: "DECK ARCHITECTURE",
-        kicker: "DELIVERABLE 03",
-        title: "Partner Memo Sequence",
-        desc: "Five-part async narrative engineered for fast IC decisions without live walkthroughs.",
-        m1: "5 slides",
-        m1Label: "Core IC narrative",
-        m2: "0 calls",
-        m2Label: "Sync overhead",
-        render: () => document.querySelectorAll(".svg-visual")[2].outerHTML
+        kicker: "IC NARRATIVE",
+        title: "Five-Part Investor Memo Sequence",
+        desc: "Structured for rapid partner evaluation without live walkthroughs.",
+        m1: "5 blocks",
+        m1Label: "Core sequence",
+        m2: "White-label",
+        m2Label: "Export format",
+        svgId: "svg-deck"
+      },
+      escrow: {
+        file: "escrow-rails.svg",
+        tag: "SETTLEMENT PROOF",
+        kicker: "50 / 50 SPLIT",
+        title: "Stablecoin Milestone Settlement",
+        desc: "Half locks the desk slot, half settles upon final white-label delivery.",
+        m1: "50% / 50%",
+        m1Label: "Payment split",
+        m2: "3 chains",
+        m2Label: "USDC / USDT rails",
+        svgId: "svg-escrow"
       }
     };
 
@@ -638,66 +789,93 @@
     const tabPanel = document.getElementById("tabPanel");
 
     function renderTab(key) {
-      const item = TABS[key] || TABS.board;
-      tabButtons.forEach(btn => btn.setAttribute("aria-selected", String(btn.dataset.tab === key)));
+      const item = INSPECTOR_TABS[key] || INSPECTOR_TABS.pipeline;
+      const svgEl = document.getElementById(item.svgId);
+      tabButtons.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === key)));
       tabFile.textContent = item.file;
       tabTag.textContent = item.tag;
       tabPanel.innerHTML = `
         <div>
           <div class="kicker">${item.kicker}</div>
-          <h3 style="margin:4px 0 6px;font-size:1.15rem">${item.title}</h3>
+          <h3 style="margin:4px 0 6px;font-size:1.18rem">${item.title}</h3>
           <p style="margin:0;color:var(--muted)">${item.desc}</p>
         </div>
         <div class="metrics">
           <div class="metric"><strong>${item.m1}</strong><span>${item.m1Label}</span></div>
           <div class="metric"><strong>${item.m2}</strong><span>${item.m2Label}</span></div>
         </div>
-        ${item.render()}
+        <div id="tabSvgHost"></div>
       `;
+      if (svgEl) {
+        const clone = svgEl.cloneNode(true);
+        clone.removeAttribute("id");
+        clone.onclick = () => openLightboxSvg(item.svgId);
+        document.getElementById("tabSvgHost").appendChild(clone);
+      }
     }
 
-    tabButtons.forEach(btn => btn.addEventListener("click", () => renderTab(btn.dataset.tab)));
-    renderTab("board");
+    tabButtons.forEach(b => b.addEventListener("click", () => renderTab(b.dataset.tab)));
+    renderTab("pipeline");
 
+    // Before/After lens slider
+    const lensSlider = document.getElementById("lensSlider");
+    const lensVal = document.getElementById("lensVal");
+    const compareOverlay = document.getElementById("compareOverlay");
+    lensSlider.addEventListener("input", () => {
+      const v = Number(lensSlider.value);
+      lensVal.textContent = `${v}%`;
+      compareOverlay.style.width = `${v}%`;
+    });
+
+    document.getElementById("openProofBtn").addEventListener("click", () => {
+      openLightboxImg("veridraft-before-after.jpg", "Veridraft Before and After board");
+    });
+
+    // Estimator & brief builder
     const scopeEl = document.getElementById("scope");
     const networkEl = document.getElementById("network");
     const notesEl = document.getElementById("notes");
+    const checks = [...document.querySelectorAll(".ready-check")];
     const totalAmt = document.getElementById("totalAmt");
     const halfAmt = document.getElementById("halfAmt");
     const halfAmt2 = document.getElementById("halfAmt2");
     const briefPreview = document.getElementById("briefPreview");
     const mailtoBtn = document.getElementById("mailtoBtn");
 
-    function updateEstimator() {
+    function updateBrief() {
       const total = Number(scopeEl.value || 1200);
       const half = Math.round(total / 2);
       const scopeLabel = scopeEl.options[scopeEl.selectedIndex].text;
       const network = networkEl.value;
-      const notes = notesEl.value.trim() || "Attach links/docs in reply.";
+      const readyList = checks.filter(c => c.checked).map(c => c.value);
+      const notes = notesEl.value.trim() || "Links/docs will be attached in async reply.";
 
       totalAmt.textContent = `$${total.toLocaleString()}`;
       halfAmt.textContent = `$${half.toLocaleString()}`;
       halfAmt2.textContent = `$${half.toLocaleString()}`;
 
-      const text = [
-        "VERIDRAFT — ASYNC BRIEF REQUEST",
-        `Scope: ${scopeLabel}`,
-        `Turnaround: 48h (100% async, white-label)`,
-        `Settlement: 50% ($${half.toLocaleString()}) upfront / 50% ($${half.toLocaleString()}) on delivery — ${network}`,
+      const msg = [
+        "VERIDRAFT — ASYNC BRIEF",
+        `Package: ${scopeLabel}`,
+        `Turnaround: 48h (100% async, zero calls)`,
+        `Split: 50% ($${half.toLocaleString()}) upfront / 50% ($${half.toLocaleString()}) on delivery — ${network}`,
+        `Readiness: ${readyList.length ? readyList.join(" · ") : "Pending checklist"}`,
         `Notes: ${notes}`
       ].join("\n");
 
-      briefPreview.textContent = text;
-      mailtoBtn.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Async Brief — ${scopeLabel}`)}&body=${encodeURIComponent(text)}`;
+      briefPreview.textContent = msg;
+      mailtoBtn.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Async Brief — ${scopeLabel}`)}&body=${encodeURIComponent(msg)}`;
     }
 
-    [scopeEl, networkEl, notesEl].forEach(el => el.addEventListener("input", updateEstimator));
-    updateEstimator();
+    [scopeEl, networkEl, notesEl, ...checks].forEach(el => el.addEventListener("input", updateBrief));
+    checks.forEach(c => c.addEventListener("change", updateBrief));
+    updateBrief();
 
+    // Toast & clipboard
     const toastEl = document.getElementById("toast");
     let toastTimer;
-    function showToast(msg) {
-      toastEl.textContent = msg;
+    function showToast(text) {
+      toastEl.textContent = text;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
@@ -708,21 +886,27 @@
         await navigator.clipboard.writeText(text);
         showToast(msg);
       } catch {
-        showToast("Copy failed — select text manually.");
+        showToast("Clipboard blocked — copy manually from preview.");
       }
     }
 
     document.getElementById("copyEmailBtn").addEventListener("click", () => copyText(EMAIL, "Copied veridraft@proton.me"));
     document.getElementById("copyBriefBtn").addEventListener("click", () => copyText(briefPreview.textContent, "Async brief copied"));
 
+    // Lightbox
     const lightbox = document.getElementById("lightbox");
     const lightboxStage = document.getElementById("lightboxStage");
-    function openLightboxFromImg(img) {
-      lightboxStage.innerHTML = `<img src="${img.src}" alt="${img.alt}" />`;
+    function openLightboxImg(src, alt) {
+      lightboxStage.innerHTML = `<img src="${src}" alt="${alt}" />`;
       lightbox.classList.add("open");
     }
-    function openLightboxFromSvg(svg) {
-      lightboxStage.innerHTML = svg.outerHTML;
+    function openLightboxSvg(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const clone = el.cloneNode(true);
+      clone.removeAttribute("id");
+      lightboxStage.innerHTML = "";
+      lightboxStage.appendChild(clone);
       lightbox.classList.add("open");
     }
     function closeLightbox() {
