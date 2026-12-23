@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VERIDRAFT — Async Web3 Documentation Desk</title>
-  <meta name="description" content="100% async Web3 documentation desk. 48h turnaround on tokenomics clarity, litepapers, and investor briefs. 50/50 USDC/USDT." />
+  <meta name="description" content="100% async Web3 documentation desk. 48h turnaround on teardowns, litepapers, tokenomics clarity, and investor briefs. 50/50 USDC/USDT." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -461,13 +461,13 @@
     <section id="deliverables">
       <div class="sec-head">
         <h2>Core White-Label Deliverables</h2>
-        <p class="sec-sub">Scoped for protocols, funds, and advisory desks.</p>
+        <p class="sec-sub">Scoped for protocols, funds, and advisory desks · 1 async revision cycle included.</p>
       </div>
       <div class="grid-4">
-        <article class="card"><span class="mono" style="color:var(--accent)">01 · $1,200</span><h3>Executive 1-Pager</h3><p>Thesis, wedge, architecture summary, and partner TL;DR.</p></article>
-        <article class="card"><span class="mono" style="color:var(--accent)">02 · $1,600</span><h3>Tokenomics Audit</h3><p>Vesting schedules, cliff clustering, sinks, and dilution notes.</p></article>
-        <article class="card"><span class="mono" style="color:var(--accent)">03 · $2,200</span><h3>Investor Memo Deck</h3><p>5-act narrative sequence, KPI framing, and diligence responses.</p></article>
-        <article class="card"><span class="mono" style="color:var(--accent)">04 · ADD-ON</span><h3>Data-Room Index</h3><p>Clean documentation map ready for VCs, grants, or auditors.</p></article>
+        <article class="card"><span class="mono" style="color:var(--accent)">01 · $650</span><h3>Async Teardown &amp; Audit</h3><p>Entry clarity pass on tokenomics, vesting cliffs, and narrative gaps.</p></article>
+        <article class="card"><span class="mono" style="color:var(--accent)">02 · $1,200</span><h3>Executive 1-Pager &amp; Litepaper</h3><p>Core thesis, architecture summary, and partner-ready framing.</p></article>
+        <article class="card"><span class="mono" style="color:var(--accent)">03 · $2,600</span><h3>Investor, Grant Memo &amp; Data-Room</h3><p>5-act narrative sequence, KPI framing, diligence notes, and room index.</p></article>
+        <article class="card"><span class="mono" style="color:var(--accent)">04 · SCOPE RULE</span><h3>Revision Boundaries</h3><p>1 async polish round included per brief; full rewrites quoted separately.</p></article>
       </div>
     </section>
 
@@ -498,7 +498,7 @@
         <details open><summary>Are there any voice or video calls?</summary><p>No. Intake, revisions, and handoff are 100% async via written briefs and links.</p></details>
         <details><summary>Which stablecoins and chains are supported?</summary><p>USDC and USDT on Base, Arbitrum, and Solana—split 50% upfront and 50% on delivery.</p></details>
         <details><summary>Is attribution required on final deliverables?</summary><p>No. All outputs are white-label and ready for internal data rooms or client handoff.</p></details>
-        <details><summary>How do I start immediately?</summary><p>Use the estimator below to copy your brief or email veridraft@proton.me directly.</p></details>
+        <details><summary>What is included in revisions?</summary><p>One async polish pass is included per deliverable; major scope pivots start a new brief.</p></details>
       </div>
     </section>
 
@@ -511,9 +511,9 @@
         <form class="card">
           <label class="field">Deliverable Scope
             <select id="scope">
-              <option value="1200">Executive 1-Pager &amp; Litepaper ($1,200)</option>
-              <option value="1600">Tokenomics &amp; Vesting Audit ($1,600)</option>
-              <option value="2200">Investor &amp; Grant Memo ($2,200)</option>
+              <option value="650">Async Teardown &amp; Clarity Audit ($650)</option>
+              <option value="1200" selected>Executive 1-Pager &amp; Litepaper ($1,200)</option>
+              <option value="2600">Investor, Grant Memo &amp; Data-Room ($2,600)</option>
             </select>
           </label>
           <label class="field">Settlement Network
@@ -623,7 +623,7 @@
         const body = [
           "VERIDRAFT — ASYNC BRIEF",
           `Scope: ${label}`,
-          "Turnaround: 48h (100% async, white-label)",
+          "Turnaround: 48h (100% async, white-label, 1 revision pass)",
           `Settlement: 50% ($${half.toLocaleString()}) upfront / 50% ($${half.toLocaleString()}) on delivery — ${net}`,
           `Notes: ${txt}`
         ].join("\n");
