@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VERIDRAFT — Editorial Async Web3 Documentation Desk</title>
+  <title>VERIDRAFT — Award-Grade Async Web3 Documentation Desk</title>
   <meta name="description" content="100% async Web3 documentation desk. 48h turnaround on tokenomics clarity, litepapers, and investor briefs. 50/50 USDC/USDT." />
   <style>
     :root {
-      --bg: #07080b;
-      --paper: #0e1117;
-      --paper-2: #141923;
-      --ink: #f4f6f9;
-      --muted: #8c96a6;
-      --rule: rgba(244, 246, 249, 0.12);
-      --accent: #38e8d8;
-      --accent-soft: rgba(56, 232, 216, 0.14);
-      --ink-inv: #07080b;
+      --bg: #050608;
+      --surface: #0b0e14;
+      --surface-2: #111620;
+      --ink: #f5f7fa;
+      --muted: #8b95a5;
+      --line: rgba(245, 247, 250, 0.11);
+      --accent: #38f2d7;
+      --accent-2: #7dd3fc;
+      --ink-inv: #050608;
       --mx: 50%;
-      --my: 24%;
-      --progress: 0%;
+      --my: 20%;
+      --scroll: 0;
     }
 
     * { box-sizing: border-box; }
@@ -33,543 +33,360 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body::before {
-      content: "";
+    /* Ambient spotlight + fine grain grid */
+    .fx-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(640px 420px at var(--mx) var(--my), rgba(56, 232, 216, 0.11), transparent 65%),
-        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: auto, 84px 84px, 84px 84px;
+        radial-gradient(760px 520px at var(--mx) var(--my), rgba(56, 242, 215, 0.13), transparent 62%),
+        radial-gradient(540px 380px at calc(100% - var(--mx) * 0.4) 85%, rgba(125, 211, 252, 0.07), transparent 60%),
+        linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: auto, auto, 96px 96px, 96px 96px;
     }
 
-    .scroll-bar {
+    .progress {
       position: fixed;
       top: 0;
       left: 0;
-      width: var(--progress);
       height: 2px;
-      background: linear-gradient(90deg, var(--accent), #a7f3d0);
-      z-index: 60;
+      width: calc(var(--scroll) * 100%);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), #e2e8f0);
+      z-index: 80;
     }
 
     a { color: inherit; text-decoration: none; }
-    button, select, textarea, input { font: inherit; color: inherit; }
+    button, select, textarea { font: inherit; color: inherit; }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      width: min(1240px, calc(100% - 40px));
-      margin: 0 auto;
-    }
+    .wrap { position: relative; z-index: 1; width: min(1280px, calc(100% - 40px)); margin: 0 auto; }
 
-    /* Top bar */
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 8, 11, 0.78);
-      border-bottom: 1px solid var(--rule);
+      z-index: 50;
+      backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(5, 6, 8, 0.72);
+      border-bottom: 1px solid var(--line);
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      font-size: 0.86rem;
-      text-transform: uppercase;
-    }
-    .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--rule);
-    }
-    .nav-meta {
-      display: none;
-      gap: 24px;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .nav-meta a:hover { color: var(--ink); }
-    @media (min-width: 820px) { .nav-meta { display: flex; } }
-
-    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.84rem; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; border: 1px solid var(--line); }
+    .links { display: none; gap: 28px; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .links a:hover { color: var(--ink); }
+    @media (min-width: 860px) { .links { display: flex; } }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--rule);
-      background: rgba(255, 255, 255, 0.03);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(.2,.8,.2,1), border-color 0.2s ease, background 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03); font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: transform 0.22s cubic-bezier(.16,1,.3,1), border-color 0.22s ease, background 0.22s ease;
+      will-change: transform;
     }
-    .btn:hover { transform: translateY(-1px); border-color: rgba(244, 246, 249, 0.35); }
-    .btn-accent {
-      background: var(--ink);
-      color: var(--ink-inv);
-      border-color: var(--ink);
-    }
-    .btn-accent:hover { background: var(--accent); border-color: var(--accent); }
+    .btn:hover { border-color: rgba(245, 247, 250, 0.36); }
+    .btn-primary { background: var(--ink); color: var(--ink-inv); border-color: var(--ink); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
 
-    /* Hero: editorial split inspired by high-craft showcases */
-    .hero {
-      padding: 68px 0 54px;
-      border-bottom: 1px solid var(--rule);
-      display: grid;
-      gap: 44px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 32px;
-      align-items: end;
-    }
-    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+    /* Hero */
+    .hero { padding: 84px 0 56px; border-bottom: 1px solid var(--line); display: grid; gap: 48px; }
+    .hero-top { display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 36px; align-items: end; }
+    @media (max-width: 960px) { .hero-top { grid-template-columns: 1fr; } }
 
-    .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
+    .kicker { font-size: 0.76rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 18px; }
+    .mask { overflow: hidden; }
     h1 {
       margin: 0;
-      font-size: clamp(2.8rem, 7.2vw, 5.8rem);
-      line-height: 0.94;
-      letter-spacing: -0.045em;
+      font-size: clamp(3rem, 8.2vw, 6.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
       font-weight: 650;
     }
-    h1 .ghost {
-      display: block;
-      color: rgba(244, 246, 249, 0.36);
-      font-weight: 500;
-    }
-    .hero-side {
-      display: grid;
-      gap: 20px;
-      border-left: 1px solid var(--rule);
-      padding-left: 24px;
-    }
-    @media (max-width: 920px) {
-      .hero-side { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 20px; }
-    }
-    .hero-side p { margin: 0; color: var(--muted); font-size: 1rem; }
+    h1 .dim { display: block; color: rgba(245, 247, 250, 0.32); font-weight: 500; }
 
-    .spec-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
-    @media (max-width: 760px) { .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .spec {
-      padding: 20px 18px;
-      border-right: 1px solid var(--rule);
-    }
-    .spec:last-child { border-right: 0; }
-    .spec small { display: block; color: var(--muted); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; }
-    .spec strong { display: block; margin-top: 6px; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .hero-note { border-left: 1px solid var(--line); padding-left: 24px; display: grid; gap: 18px; }
+    @media (max-width: 960px) { .hero-note { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; } }
+    .hero-note p { margin: 0; color: var(--muted); font-size: 1rem; }
 
-    /* Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(.2,.8,.2,1), transform 0.65s cubic-bezier(.2,.8,.2,1);
+    /* Infinite studio marquee */
+    .marquee {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 15px 0;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     }
+    .marquee-track {
+      display: flex;
+      gap: 44px;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .marquee-track span strong { color: var(--ink); font-weight: 600; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Sections */
+    section { padding: 84px 0; border-bottom: 1px solid var(--rule, var(--line)); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+    .sec-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--muted); }
+    h2 { margin: 6px 0 0; font-size: clamp(1.9rem, 4vw, 3.2rem); letter-spacing: -0.04em; line-height: 1.02; }
+
+    /* Split editorial stage */
+    .stage { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 24px; }
+    @media (max-width: 980px) { .stage { grid-template-columns: 1fr; } }
+    .presets { display: grid; gap: 10px; }
+    .preset {
+      text-align: left; padding: 22px; border-radius: 18px; border: 1px solid var(--line);
+      background: var(--surface); cursor: pointer; transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .preset[aria-pressed="true"] { background: var(--surface-2); border-color: var(--accent); box-shadow: inset 0 0 0 1px rgba(56,242,215,0.18); }
+    .preset small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); font-size: 0.74rem; }
+    .preset h3 { margin: 6px 0 4px; font-size: 1.14rem; }
+    .preset p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .canvas-card {
+      border-radius: 22px; border: 1px solid var(--line); background: var(--surface);
+      overflow: hidden; display: grid; grid-template-rows: auto 1fr auto;
+    }
+    .canvas-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 20px; border-bottom: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--muted);
+    }
+    .canvas-body { padding: 24px; display: grid; gap: 16px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+    .cell { padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); }
+    .cell small { display: block; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
+    .cell.ok { border-color: rgba(56, 242, 215, 0.45); }
+    .cell.ok small { color: var(--accent); }
+    .canvas-foot {
+      padding: 14px 20px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 0.88rem; color: var(--muted);
+    }
+
+    /* Bento proof gallery with parallax */
+    .bento { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+    @media (max-width: 960px) { .bento { grid-template-columns: 1fr; } }
+    .frame {
+      border-radius: 22px; border: 1px solid var(--line); background: var(--surface);
+      padding: 16px; display: grid; gap: 12px;
+      transform: translateY(calc((var(--scroll) - 0.5) * var(--shift, 0px)));
+      transition: border-color 0.25s ease;
+    }
+    .frame:hover { border-color: rgba(56, 242, 215, 0.45); }
+    .frame-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); }
+    .frame img, .frame svg {
+      width: 100%; border-radius: 14px; border: 1px solid var(--line); background: #040609;
+      cursor: zoom-in; display: block;
+    }
+    .frame img { max-height: 540px; object-fit: contain; }
+    .col-stack { display: grid; gap: 18px; }
+
+    /* Intake */
+    .intake { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 900px) { .intake { grid-template-columns: 1fr; } }
+    .panel { border-radius: 22px; border: 1px solid var(--line); background: var(--surface); padding: 24px; display: grid; gap: 14px; align-content: start; }
+    .field { display: grid; gap: 7px; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--bg); text-transform: none; letter-spacing: normal; font-size: 0.94rem;
+    }
+    .kv { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 0.94rem; }
+    .kv:last-of-type { border-bottom: 0; }
+    .preview {
+      padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; white-space: pre-wrap; color: #dce6f2;
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1); }
     .reveal.in { opacity: 1; transform: none; }
 
-    section { padding: 76px 0; border-bottom: 1px solid var(--rule); }
-    .sec-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
-    .sec-index { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-size: 0.82rem; }
-    h2 { margin: 6px 0 0; font-size: clamp(1.8rem, 3.6vw, 2.9rem); letter-spacing: -0.035em; line-height: 1.04; }
+    footer { padding: 38px 0 56px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 0.86rem; }
 
-    /* Interactive Preset Stage */
-    .stage {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } }
-
-    .preset-list { display: grid; gap: 10px; }
-    .preset {
-      text-align: left;
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .preset[aria-pressed="true"] {
-      background: var(--paper-2);
-      border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent-soft);
-    }
-    .preset-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--accent); }
-    .preset-title { margin: 6px 0 4px; font-size: 1.12rem; font-weight: 650; }
-    .preset-desc { margin: 0; color: var(--muted); font-size: 0.9rem; }
-
-    .monitor {
-      border-radius: 20px;
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      overflow: hidden;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-    }
-    .monitor-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--rule);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .monitor-body { padding: 24px; display: grid; gap: 18px; align-content: start; }
-    .diff-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 640px) { .diff-pair { grid-template-columns: 1fr; } }
-    .pane {
-      border-radius: 14px;
-      border: 1px solid var(--rule);
-      padding: 16px;
-      background: var(--bg);
-    }
-    .pane small { display: block; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
-    .pane.after { border-color: rgba(56, 232, 216, 0.45); }
-    .pane.after small { color: var(--accent); }
-    .monitor-foot {
-      padding: 14px 20px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Proof Showcase */
-    .proof-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
-    @media (max-width: 940px) { .proof-layout { grid-template-columns: 1fr; } }
-
-    .frame {
-      border-radius: 20px;
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      padding: 16px;
-      display: grid;
-      gap: 12px;
-    }
-    .frame-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .frame img, .frame svg {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--rule);
-      background: #05070a;
-      cursor: zoom-in;
-      display: block;
-    }
-    .frame img { max-height: 520px; object-fit: contain; }
-    .stack { display: grid; gap: 16px; }
-
-    /* Intake & Split */
-    .intake-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 880px) { .intake-grid { grid-template-columns: 1fr; } }
-    .box {
-      border-radius: 20px;
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      padding: 24px;
-      display: grid;
-      gap: 14px;
-      align-content: start;
-    }
-    label.lbl { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: grid; gap: 6px; }
-    select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--rule);
-      background: var(--bg);
-      text-transform: none;
-      letter-spacing: normal;
-    }
-    .row { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 0.94rem; }
-    .row:last-of-type { border-bottom: 0; }
-    .code {
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--rule);
-      background: var(--bg);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      white-space: pre-wrap;
-      color: #d6e2ef;
-    }
-
-    footer {
-      padding: 36px 0 54px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      display: none;
-      place-items: center;
-      padding: 24px;
-      background: rgba(4, 5, 8, 0.92);
-      backdrop-filter: blur(8px);
-    }
+    /* Lightbox & Toast */
+    .lightbox { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 24px; background: rgba(3,4,6,0.94); backdrop-filter: blur(10px); }
     .lightbox.open { display: grid; }
-    .lightbox-inner { max-width: 1020px; width: 100%; }
-    .lightbox-inner img, .lightbox-inner svg {
-      width: 100%;
-      max-height: 88vh;
-      object-fit: contain;
-      border-radius: 16px;
-      border: 1px solid var(--rule);
-      background: #05070a;
-    }
+    .lightbox-box { max-width: 1040px; width: 100%; }
+    .lightbox-box img, .lightbox-box svg { width: 100%; max-height: 88vh; object-fit: contain; border-radius: 16px; border: 1px solid var(--line); background: #040609; }
 
     .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 90;
-      padding: 12px 16px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--ink-inv);
-      font-size: 0.84rem;
-      font-weight: 650;
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      position: fixed; right: 20px; bottom: 20px; z-index: 100; padding: 12px 16px; border-radius: 999px;
+      background: var(--ink); color: var(--ink-inv); font-size: 0.84rem; font-weight: 700;
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      body::before { background-position: 0 0; }
+      .frame { transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-bar" id="scrollBar"></div>
+  <div class="progress" id="progress"></div>
+  <div class="fx-layer"></div>
 
   <header>
-    <div class="container nav">
+    <div class="wrap nav">
       <a class="brand" href="#top">
         <img src="logo-vd.jpg" alt="Veridraft logo" onerror="this.style.display='none'" />
         <span>Veridraft</span>
       </a>
-      <nav class="nav-meta" aria-label="Primary">
-        <a href="#presets">Presets</a>
+      <nav class="links" aria-label="Navigation">
+        <a href="#work">Engine</a>
         <a href="#proof">Proof</a>
-        <a href="#intake">Async Intake</a>
+        <a href="#intake">Intake</a>
       </nav>
-      <div class="nav-actions">
-        <button class="btn" type="button" id="copyMail">veridraft@proton.me</button>
-        <a class="btn btn-accent" href="#intake">Start Brief</a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" type="button" data-magnetic id="copyEmail">veridraft@proton.me</button>
+        <a class="btn btn-primary" href="#intake" data-magnetic>Start 48h Brief</a>
       </div>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main id="top" class="wrap">
     <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">White-Label Async Documentation Desk</div>
+      <div class="hero-top">
+        <div class="mask">
+          <div class="kicker">Async Web3 Documentation Desk</div>
           <h1>
-            Clarity in 48h.
-            <span class="ghost">Zero calls.</span>
+            Editorial rigor.
+            <span class="dim">Zero calls.</span>
           </h1>
         </div>
-        <div class="hero-side">
-          <p>
-            Turn raw Web3 docs, token sheets, and audit notes into executive briefs, unlock matrices, and partner decks—without calendar friction or public attribution.
-          </p>
+        <div class="hero-note">
+          <p>White-label briefs, tokenomics risk audits, and partner memos delivered in 48 hours. Settled 50/50 in USDC or USDT.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-accent" href="#intake">Configure 50/50 Brief</a>
-            <a class="btn" href="#presets">Try Live Presets</a>
+            <a class="btn btn-primary" href="#intake" data-magnetic>Configure Brief</a>
+            <a class="btn" href="#proof" data-magnetic>Inspect Proof</a>
           </div>
         </div>
       </div>
 
-      <div class="spec-strip">
-        <div class="spec"><small>Turnaround</small><strong>48 Hours</strong></div>
-        <div class="spec"><small>Mode</small><strong>100% Async</strong></div>
-        <div class="spec"><small>Settlement</small><strong>50 / 50 USDC·USDT</strong></div>
-        <div class="spec"><small>Attribution</small><strong>White-Label</strong></div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span><strong>48H</strong> TURNAROUND</span>
+          <span><strong>100%</strong> ASYNC</span>
+          <span><strong>ZERO</strong> CALLS</span>
+          <span><strong>WHITE-LABEL</strong> HANDOFF</span>
+          <span><strong>50 / 50</strong> USDC · USDT</span>
+          <span><strong>BASE · ARBITRUM · SOLANA</strong></span>
+          <span><strong>48H</strong> TURNAROUND</span>
+          <span><strong>100%</strong> ASYNC</span>
+          <span><strong>ZERO</strong> CALLS</span>
+          <span><strong>WHITE-LABEL</strong> HANDOFF</span>
+          <span><strong>50 / 50</strong> USDC · USDT</span>
+          <span><strong>BASE · ARBITRUM · SOLANA</strong></span>
+        </div>
       </div>
     </section>
 
-    <section id="presets" class="reveal">
-      <div class="sec-top">
+    <section id="work" class="reveal">
+      <div class="sec-head">
         <div>
-          <div class="sec-index">01 / INTERACTIVE EDITOR</div>
-          <h2>Swap the preset. Keep the rigor.</h2>
+          <div class="sec-num">01 / INTERACTIVE SPEC</div>
+          <h2>Select a deliverable.</h2>
         </div>
-        <span class="sec-index">Live transformation preview</span>
+        <span class="sec-num">Instant async preview</span>
       </div>
 
       <div class="stage">
-        <div class="preset-list">
-          <button class="preset" type="button" aria-pressed="true" data-preset="brief">
-            <div class="preset-num">PRESET 01</div>
-            <div class="preset-title">Executive 1-Pager &amp; Litepaper</div>
-            <p class="preset-desc">Compresses scattered specs into a crisp thesis, wedge, and partner summary.</p>
+        <div class="presets">
+          <button class="preset" type="button" aria-pressed="true" data-key="brief">
+            <small>01 · LITEPAPER &amp; 1-PAGER</small>
+            <h3>Executive Brief</h3>
+            <p>Compresses scattered notes into thesis, wedge, and partner summary.</p>
           </button>
-          <button class="preset" type="button" aria-pressed="false" data-preset="tokenomics">
-            <div class="preset-num">PRESET 02</div>
-            <div class="preset-title">Tokenomics &amp; Vesting Audit</div>
-            <p class="preset-desc">Exposes cliff clustering, emission overhang, and sink mechanics.</p>
+          <button class="preset" type="button" aria-pressed="false" data-key="tokenomics">
+            <small>02 · SUPPLY &amp; UNLOCKS</small>
+            <h3>Tokenomics Clarity</h3>
+            <p>Maps cliff overlap, emission overhangs, and sink durability.</p>
           </button>
-          <button class="preset" type="button" aria-pressed="false" data-preset="deck">
-            <div class="preset-num">PRESET 03</div>
-            <div class="preset-title">Investor &amp; Grant Memo</div>
-            <p class="preset-desc">Sequences metrics, risk responses, and IC-ready slide architecture.</p>
+          <button class="preset" type="button" aria-pressed="false" data-key="deck">
+            <small>03 · IC NARRATIVE</small>
+            <h3>Investor Deck Memo</h3>
+            <p>Sequences metrics, diligence defenses, and milestone framing.</p>
           </button>
         </div>
 
-        <div class="monitor">
-          <div class="monitor-head">
-            <span id="monFile">brief-executive.md</span>
-            <span id="monRate">$1,200 · 50/50</span>
+        <div class="canvas-card">
+          <div class="canvas-top">
+            <span id="cFile">brief-executive.md</span>
+            <span id="cPrice">$1,200 · 50/50</span>
           </div>
-          <div class="monitor-body">
-            <div class="diff-pair">
-              <div class="pane">
-                <small>Raw Async Input</small>
-                <div id="monBefore"></div>
-              </div>
-              <div class="pane after">
-                <small>Veridraft Output (48h)</small>
-                <div id="monAfter"></div>
-              </div>
+          <div class="canvas-body">
+            <div class="cols">
+              <div class="cell"><small>Input</small><div id="cIn"></div></div>
+              <div class="cell ok"><small>Output (48h)</small><div id="cOut"></div></div>
             </div>
           </div>
-          <div class="monitor-foot">
-            <span id="monNote">Delivered white-label · Editable source included</span>
-            <button class="btn" type="button" id="loadIntoIntake">Use in Intake</button>
+          <div class="canvas-foot">
+            <span id="cFoot">White-label · Editable source</span>
+            <button class="btn" type="button" id="applySpec" data-magnetic>Load into Intake</button>
           </div>
         </div>
       </div>
     </section>
 
     <section id="proof" class="reveal">
-      <div class="sec-top">
+      <div class="sec-head">
         <div>
-          <div class="sec-index">02 / VISUAL EVIDENCE</div>
-          <h2>Proof built into the layout.</h2>
+          <div class="sec-num">02 / VISUAL PROOF</div>
+          <h2>Built on verifiable artifacts.</h2>
         </div>
-        <span class="sec-index">Click any frame to expand</span>
+        <span class="sec-num">Click to expand</span>
       </div>
 
-      <div class="proof-layout">
-        <div class="frame">
-          <div class="frame-bar">
-            <strong>Before / After Transformation Board</strong>
-            <span class="sec-index">veridraft-before-after.jpg</span>
-          </div>
+      <div class="bento">
+        <div class="frame" style="--shift:-16px">
+          <div class="frame-head"><strong>Before / After Board</strong><span class="sec-num">veridraft-before-after.jpg</span></div>
           <img
-            id="mainProofImg"
             src="veridraft-before-after.jpg"
             alt="Veridraft Before and After brief transformation"
-            onclick="openLightbox(this.outerHTML)"
-            onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'pane', innerHTML: '<small>CDN Cache</small>Ensure veridraft-before-after.jpg is at repository root.' }))"
+            onclick="openLB(this.outerHTML)"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'cell', innerHTML: '<small>CDN Cache</small>veridraft-before-after.jpg is propagating at root.' }))"
           />
         </div>
 
-        <div class="stack">
-          <div class="frame">
-            <div class="frame-bar">
-              <strong>48h Async Cadence</strong>
-              <span class="sec-index">0 calls</span>
-            </div>
-            <svg id="svgCadence" viewBox="0 0 600 220" role="img" aria-label="48h async cadence" onclick="openLightbox(this.outerHTML)">
-              <rect width="600" height="220" fill="#06080c" />
-              <line x1="44" y1="112" x2="556" y2="112" stroke="#243041" stroke-width="2" />
-              <circle cx="96" cy="112" r="10" fill="#38e8d8" />
-              <circle cx="300" cy="112" r="10" fill="#f4f6f9" />
-              <circle cx="504" cy="112" r="10" fill="#34d399" />
-              <text x="54" y="72" fill="#38e8d8" font-size="13" font-weight="700">H+00 · 50% IN</text>
-              <text x="54" y="152" fill="#9ca7b8" font-size="12">Brief &amp; docs locked</text>
-              <text x="256" y="72" fill="#f4f6f9" font-size="13" font-weight="700">H+24 · DRAFT</text>
-              <text x="256" y="152" fill="#9ca7b8" font-size="12">Async review pass</text>
+        <div class="col-stack">
+          <div class="frame" style="--shift:18px">
+            <div class="frame-head"><strong>48h Async Pipeline</strong><span class="sec-num">0 calls</span></div>
+            <svg viewBox="0 0 600 220" role="img" aria-label="48h async pipeline" onclick="openLB(this.outerHTML)">
+              <rect width="600" height="220" fill="#05070a" />
+              <line x1="48" y1="112" x2="552" y2="112" stroke="#233042" stroke-width="2" />
+              <circle cx="96" cy="112" r="9" fill="#38f2d7" />
+              <circle cx="300" cy="112" r="9" fill="#f5f7fa" />
+              <circle cx="504" cy="112" r="9" fill="#34d399" />
+              <text x="52" y="72" fill="#38f2d7" font-size="13" font-weight="700">H+00 · 50% IN</text>
+              <text x="52" y="152" fill="#8b95a5" font-size="12">Brief locked</text>
+              <text x="256" y="72" fill="#f5f7fa" font-size="13" font-weight="700">H+24 · DRAFT</text>
+              <text x="256" y="152" fill="#8b95a5" font-size="12">Async pass</text>
               <text x="454" y="72" fill="#34d399" font-size="13" font-weight="700">H+48 · 50% OUT</text>
-              <text x="454" y="152" fill="#9ca7b8" font-size="12">Final white-label pack</text>
+              <text x="454" y="152" fill="#8b95a5" font-size="12">Final handoff</text>
             </svg>
           </div>
 
-          <div class="frame">
-            <div class="frame-bar">
-              <strong>Settlement Rails</strong>
-              <span class="sec-index">Base · Arbitrum · Solana</span>
-            </div>
-            <svg id="svgRails" viewBox="0 0 600 220" role="img" aria-label="Settlement rails" onclick="openLightbox(this.outerHTML)">
-              <rect width="600" height="220" fill="#06080c" />
-              <rect x="36" y="42" width="250" height="136" rx="14" fill="#0e131b" stroke="#283548" />
-              <text x="58" y="82" fill="#8c96a6" font-size="12" letter-spacing="1.5">UPFRONT</text>
-              <text x="58" y="122" fill="#f4f6f9" font-size="28" font-weight="700">50%</text>
-              <text x="58" y="152" fill="#38e8d8" font-size="13">USDC / USDT</text>
-              <rect x="314" y="42" width="250" height="136" rx="14" fill="#0e131b" stroke="#38e8d8" />
-              <text x="336" y="82" fill="#8c96a6" font-size="12" letter-spacing="1.5">ON DELIVERY</text>
-              <text x="336" y="122" fill="#f4f6f9" font-size="28" font-weight="700">50%</text>
-              <text x="336" y="152" fill="#34d399" font-size="13">USDC / USDT</text>
+          <div class="frame" style="--shift:24px">
+            <div class="frame-head"><strong>50 / 50 Settlement</strong><span class="sec-num">USDC · USDT</span></div>
+            <svg viewBox="0 0 600 220" role="img" aria-label="50/50 settlement" onclick="openLB(this.outerHTML)">
+              <rect width="600" height="220" fill="#05070a" />
+              <rect x="34" y="42" width="252" height="136" rx="14" fill="#0c1118" stroke="#253244" />
+              <text x="56" y="84" fill="#8b95a5" font-size="12" letter-spacing="1.4">UPFRONT</text>
+              <text x="56" y="128" fill="#f5f7fa" font-size="32" font-weight="700">50%</text>
+              <text x="56" y="156" fill="#38f2d7" font-size="13">Base · Arbitrum · Solana</text>
+              <rect x="314" y="42" width="252" height="136" rx="14" fill="#0c1118" stroke="#38f2d7" />
+              <text x="336" y="84" fill="#8b95a5" font-size="12" letter-spacing="1.4">ON DELIVERY</text>
+              <text x="336" y="128" fill="#f5f7fa" font-size="32" font-weight="700">50%</text>
+              <text x="336" y="156" fill="#34d399" font-size="13">Source pack released</text>
             </svg>
           </div>
         </div>
@@ -577,193 +394,184 @@
     </section>
 
     <section id="intake" class="reveal">
-      <div class="sec-top">
+      <div class="sec-head">
         <div>
-          <div class="sec-index">03 / ASYNC INTAKE</div>
-          <h2>Lock a 48h slot without a call.</h2>
+          <div class="sec-num">03 / ASYNC INTAKE</div>
+          <h2>Initiate without a meeting.</h2>
         </div>
-        <span class="sec-index">veridraft@proton.me</span>
+        <span class="sec-num">veridraft@proton.me</span>
       </div>
 
-      <div class="intake-grid">
-        <form class="box" id="intakeForm">
-          <label class="lbl">
-            Scope Package
+      <div class="intake">
+        <form class="panel">
+          <label class="field">
+            Deliverable
             <select id="pkg">
-              <option value="1200">Executive 1-Pager &amp; Litepaper ($1,200)</option>
-              <option value="1600">Tokenomics &amp; Vesting Audit ($1,600)</option>
-              <option value="2200">Investor &amp; Grant Memo ($2,200)</option>
+              <option value="1200">Executive Brief ($1,200)</option>
+              <option value="1600">Tokenomics Clarity ($1,600)</option>
+              <option value="2200">Investor Deck Memo ($2,200)</option>
             </select>
           </label>
-          <label class="lbl">
-            Network
-            <select id="chain">
+          <label class="field">
+            Settlement Rail
+            <select id="rail">
               <option>Base (USDC / USDT)</option>
               <option>Arbitrum (USDC / USDT)</option>
               <option>Solana (USDC / USDT)</option>
             </select>
           </label>
-          <label class="lbl">
-            Links &amp; Constraints
-            <textarea id="ctx" rows="4" placeholder="Doc links, unlock dates, target investors, NDA note..."></textarea>
+          <label class="field">
+            Docs &amp; Constraints
+            <textarea id="notes" rows="4" placeholder="Links, cliff dates, target audience, NDA note..."></textarea>
           </label>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button class="btn btn-accent" type="button" id="copyIntake">Copy Brief</button>
-            <a class="btn" id="mailLink" href="mailto:veridraft@proton.me">Open Mail</a>
+            <button class="btn btn-primary" type="button" id="copyBrief" data-magnetic>Copy Async Brief</button>
+            <a class="btn" id="mailBtn" href="mailto:veridraft@proton.me" data-magnetic>Open Mail</a>
           </div>
         </form>
 
-        <div class="box">
-          <div class="row"><span>Total</span><strong id="tTotal">$1,200</strong></div>
-          <div class="row"><span>50% Upfront</span><strong id="tHalfA">$600</strong></div>
-          <div class="row"><span>50% Delivery</span><strong id="tHalfB">$600</strong></div>
-          <div class="code" id="intakePreview"></div>
+        <div class="panel">
+          <div class="kv"><span>Total</span><strong id="kTotal">$1,200</strong></div>
+          <div class="kv"><span>50% Upfront</span><strong id="kA">$600</strong></div>
+          <div class="kv"><span>50% Delivery</span><strong id="kB">$600</strong></div>
+          <div class="preview" id="preview"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="container">
+  <footer class="wrap">
     <div><strong>Veridraft</strong> · 100% Async · 48h Turnaround · White-Label</div>
     <div>veridraft@proton.me</div>
   </footer>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <div class="lightbox-inner" id="lightboxInner" onclick="event.stopPropagation()"></div>
+  <div class="lightbox" id="lb" onclick="closeLB()">
+    <div class="lightbox-box" id="lbBox" onclick="event.stopPropagation()"></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const EMAIL = "veridraft@proton.me";
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Pointer aura + scroll progress
-    const bar = document.getElementById("scrollBar");
-    window.addEventListener("pointermove", (e) => {
+    // Spotlight + scroll progress
+    let raf = 0;
+    addEventListener("pointermove", (e) => {
+      if (reduced) return;
       document.documentElement.style.setProperty("--mx", `${(e.clientX / innerWidth) * 100}%`);
       document.documentElement.style.setProperty("--my", `${(e.clientY / innerHeight) * 100}%`);
     }, { passive: true });
-    window.addEventListener("scroll", () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.setProperty("--progress", `${max > 0 ? (scrollY / max) * 100 : 0}%`);
-    }, { passive: true });
 
-    // Scroll reveal
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      document.documentElement.style.setProperty("--scroll", p.toFixed(4));
+      raf = 0;
+    }
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+    onScroll();
+
+    // Magnetic buttons
+    if (!reduced) {
+      document.querySelectorAll("[data-magnetic]").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - (r.left + r.width / 2)) * 0.16;
+          const y = (e.clientY - (r.top + r.height / 2)) * 0.16;
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        });
+        el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+      });
+    }
+
+    // Reveal
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
     // Presets
-    const PRESETS = {
-      brief: {
-        file: "brief-executive.md",
-        rate: 1200,
-        before: "14 pages of scattered Notion notes, contradictory naming, no TL;DR for partners.",
-        after: "1-page thesis + architecture diagram + scannable risk callouts ready to forward.",
-        note: "48h async delivery · White-label markdown + PDF/HTML"
-      },
-      tokenomics: {
-        file: "tokenomics-audit.md",
-        rate: 1600,
-        before: "Raw emission sheet with unmodeled cliff overlaps and unclear sink velocity.",
-        after: "Allocation table, unlock stress flags, and concrete mitigation options.",
-        note: "48h async delivery · Schedule audit + investor Q&A notes"
-      },
-      deck: {
-        file: "ic-memo-sequence.md",
-        rate: 2200,
-        before: "Slide dump with uneven narrative pacing and buried traction proof.",
-        after: "5-act IC sequence with sharp headlines, KPI framing, and milestone ask.",
-        note: "48h async delivery · Deck copy + data-room index"
-      }
+    const SPECS = {
+      brief: { file: "brief-executive.md", price: 1200, in: "Fragmented docs, no executive TL;DR.", out: "Crisp 1-pager, thesis, and partner summary.", foot: "48h async · White-label source" },
+      tokenomics: { file: "tokenomics-audit.md", price: 1600, in: "Raw unlocks, unclear cliff pressure.", out: "Allocation audit, risk table, mitigation notes.", foot: "48h async · Diligence-ready" },
+      deck: { file: "ic-memo-sequence.md", price: 2200, in: "Unstructured slide dump.", out: "5-part IC memo with KPI framing.", foot: "48h async · Data-room ready" }
     };
-
     const presetBtns = [...document.querySelectorAll(".preset")];
-    const monFile = document.getElementById("monFile");
-    const monRate = document.getElementById("monRate");
-    const monBefore = document.getElementById("monBefore");
-    const monAfter = document.getElementById("monAfter");
-    const monNote = document.getElementById("monNote");
-    const pkgEl = document.getElementById("pkg");
+    const pkg = document.getElementById("pkg");
+    let current = "brief";
 
-    let activePreset = "brief";
-    function applyPreset(key) {
-      activePreset = PRESETS[key] ? key : "brief";
-      const p = PRESETS[activePreset];
-      presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === activePreset)));
-      monFile.textContent = p.file;
-      monRate.textContent = `$${p.rate.toLocaleString()} · 50/50`;
-      monBefore.textContent = p.before;
-      monAfter.textContent = p.after;
-      monNote.textContent = p.note;
+    function setSpec(key) {
+      current = SPECS[key] ? key : "brief";
+      const s = SPECS[current];
+      presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === current)));
+      document.getElementById("cFile").textContent = s.file;
+      document.getElementById("cPrice").textContent = `$${s.price.toLocaleString()} · 50/50`;
+      document.getElementById("cIn").textContent = s.in;
+      document.getElementById("cOut").textContent = s.out;
+      document.getElementById("cFoot").textContent = s.foot;
     }
-    presetBtns.forEach((b) => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
-    applyPreset("brief");
+    presetBtns.forEach((b) => b.addEventListener("click", () => setSpec(b.dataset.key)));
+    setSpec("brief");
 
-    // Intake sync
-    const chainEl = document.getElementById("chain");
-    const ctxEl = document.getElementById("ctx");
-    const tTotal = document.getElementById("tTotal");
-    const tHalfA = document.getElementById("tHalfA");
-    const tHalfB = document.getElementById("tHalfB");
-    const intakePreview = document.getElementById("intakePreview");
-    const mailLink = document.getElementById("mailLink");
+    // Intake
+    const rail = document.getElementById("rail");
+    const notes = document.getElementById("notes");
+    const preview = document.getElementById("preview");
+    const mailBtn = document.getElementById("mailBtn");
 
-    function renderIntake() {
-      const total = Number(pkgEl.value || 1200);
+    function syncIntake() {
+      const total = Number(pkg.value || 1200);
       const half = Math.round(total / 2);
-      const label = pkgEl.options[pkgEl.selectedIndex].text;
-      const chain = chainEl.value;
-      const ctx = ctxEl.value.trim() || "Attach links/docs in async reply.";
+      const label = pkg.options[pkg.selectedIndex].text;
+      const chain = rail.value;
+      const txt = notes.value.trim() || "Attach links/docs in async reply.";
 
-      tTotal.textContent = `$${total.toLocaleString()}`;
-      tHalfA.textContent = `$${half.toLocaleString()}`;
-      tHalfB.textContent = `$${half.toLocaleString()}`;
+      document.getElementById("kTotal").textContent = `$${total.toLocaleString()}`;
+      document.getElementById("kA").textContent = `$${half.toLocaleString()}`;
+      document.getElementById("kB").textContent = `$${half.toLocaleString()}`;
 
       const body = [
         "VERIDRAFT — ASYNC BRIEF",
-        `Package: ${label}`,
-        `Turnaround: 48h (100% async, white-label)`,
+        `Deliverable: ${label}`,
+        "Turnaround: 48h (100% async, white-label)",
         `Settlement: 50% ($${half.toLocaleString()}) upfront / 50% ($${half.toLocaleString()}) on delivery — ${chain}`,
-        `Notes: ${ctx}`
+        `Notes: ${txt}`
       ].join("\n");
 
-      intakePreview.textContent = body;
-      mailLink.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Async Brief — ${label}`)}&body=${encodeURIComponent(body)}`;
+      preview.textContent = body;
+      mailBtn.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Async Brief — ${label}`)}&body=${encodeURIComponent(body)}`;
     }
-
-    document.getElementById("loadIntoIntake").addEventListener("click", () => {
-      pkgEl.value = String(PRESETS[activePreset].rate);
-      renderIntake();
+    document.getElementById("applySpec").addEventListener("click", () => {
+      pkg.value = String(SPECS[current].price);
+      syncIntake();
       document.getElementById("intake").scrollIntoView({ behavior: "smooth" });
-      toast("Preset loaded into intake");
+      showToast("Spec loaded into intake");
     });
+    [pkg, rail, notes].forEach((el) => el.addEventListener("input", syncIntake));
+    syncIntake();
 
-    [pkgEl, chainEl, ctxEl].forEach((el) => el.addEventListener("input", renderIntake));
-    renderIntake();
-
-    // Clipboard + toast
-    const toastEl = document.getElementById("toast");
-    let tId;
-    function toast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(tId);
-      tId = setTimeout(() => toastEl.classList.remove("show"), 2100);
+    // Clipboard + Toast
+    const toast = document.getElementById("toast");
+    let tTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(tTimer);
+      tTimer = setTimeout(() => toast.classList.remove("show"), 2100);
     }
     async function copy(text, msg) {
-      try { await navigator.clipboard.writeText(text); toast(msg); }
-      catch { toast("Copy manually from box"); }
+      try { await navigator.clipboard.writeText(text); showToast(msg); }
+      catch { showToast("Copy manually from preview"); }
     }
-    document.getElementById("copyMail").addEventListener("click", () => copy(EMAIL, "Copied veridraft@proton.me"));
-    document.getElementById("copyIntake").addEventListener("click", () => copy(intakePreview.textContent, "Async brief copied"));
+    document.getElementById("copyEmail").addEventListener("click", () => copy(EMAIL, "Copied veridraft@proton.me"));
+    document.getElementById("copyBrief").addEventListener("click", () => copy(preview.textContent, "Async brief copied"));
 
     // Lightbox
-    const lb = document.getElementById("lightbox");
-    const lbInner = document.getElementById("lightboxInner");
-    function openLightbox(markup) { lbInner.innerHTML = markup; lb.classList.add("open"); }
-    function closeLightbox() { lb.classList.remove("open"); lbInner.innerHTML = ""; }
-    addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+    const lb = document.getElementById("lb");
+    const lbBox = document.getElementById("lbBox");
+    function openLB(html) { lbBox.innerHTML = html; lb.classList.add("open"); }
+    function closeLB() { lb.classList.remove("open"); lbBox.innerHTML = ""; }
+    addEventListener("keydown", (e) => { if (e.key === "Escape") closeLB(); });
   </script>
 </body>
 </html>
