@@ -12,24 +12,20 @@
     :root,
     html[data-theme="atelier"] {
       --bg: #f4f1ea;
-      --surface: rgba(255, 255, 255, 0.9);
-      --solid: #ffffff;
+      --surface: #ffffff;
       --ink: #0f141a;
       --muted: #525d6b;
-      --line: rgba(15, 20, 26, 0.13);
+      --line: rgba(15, 20, 26, 0.14);
       --accent: #0f766e;
       --accent-2: #b45309;
-      --soft: rgba(15, 118, 110, 0.11);
+      --soft: rgba(15, 118, 110, 0.12);
       --inv: #ffffff;
-      --scrim: rgba(244, 241, 234, 0.72);
-      --video-op: 0.62;
-      --glow: 0 24px 60px rgba(15, 20, 26, 0.08);
+      --shadow: 0 20px 50px rgba(15, 20, 26, 0.08);
     }
 
     html[data-theme="nocturne"] {
       --bg: #070b11;
-      --surface: rgba(15, 22, 33, 0.9);
-      --solid: #111927;
+      --surface: #111927;
       --ink: #f3f6fb;
       --muted: #98a6bc;
       --line: rgba(243, 246, 251, 0.15);
@@ -37,9 +33,7 @@
       --accent-2: #fbbf24;
       --soft: rgba(94, 234, 212, 0.14);
       --inv: #06090e;
-      --scrim: rgba(7, 11, 17, 0.76);
-      --video-op: 0.72;
-      --glow: 0 28px 70px rgba(0, 0, 0, 0.5);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -56,29 +50,14 @@
 
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
 
-    .backdrop {
+    #bgCanvas {
       position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .backdrop video,
-    .backdrop canvas {
-      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      opacity: var(--video-op);
-    }
-    .backdrop canvas.hidden { display: none; }
-    .scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(900px 420px at 80% 10%, var(--soft), transparent 65%),
-        var(--scrim);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
     }
 
     .progress {
@@ -97,7 +76,7 @@
     .wrap {
       position: relative;
       z-index: 1;
-      width: min(1220px, calc(100% - 32px));
+      width: min(1200px, calc(100% - 32px));
       margin: 0 auto;
     }
 
@@ -105,7 +84,6 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(18px);
       background: var(--surface);
       border-bottom: 1px solid var(--line);
     }
@@ -121,11 +99,10 @@
     .brand img {
       width: 42px;
       height: 42px;
-      border-radius: 13px;
+      border-radius: 12px;
       object-fit: cover;
       border: 1px solid var(--line);
-      background: var(--solid);
-      box-shadow: var(--glow);
+      background: var(--bg);
     }
     .brand strong { display: block; font-size: 0.92rem; letter-spacing: 0.16em; text-transform: uppercase; }
     .brand small { display: block; font-size: 0.72rem; color: var(--muted); }
@@ -139,7 +116,7 @@
       padding: 3px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--solid);
+      background: var(--bg);
       gap: 2px;
     }
     .switch button {
@@ -162,13 +139,12 @@
       padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--solid);
+      background: var(--surface);
       font-size: 0.84rem;
       font-weight: 650;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: var(--glow); }
+    .btn:hover { border-color: var(--accent); }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: var(--inv);
@@ -176,18 +152,16 @@
     }
 
     .hero {
-      padding: 64px 0 48px;
+      padding: 58px 0 44px;
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 28px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
       align-items: center;
     }
-    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding-top: 34px; } }
+    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } }
 
     .eyebrow {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--soft);
@@ -201,12 +175,12 @@
     h1 {
       margin: 16px 0 14px;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.9rem, 6.6vw, 5.3rem);
-      line-height: 0.96;
+      font-size: clamp(2.8rem, 6.4vw, 5rem);
+      line-height: 0.98;
       font-weight: 600;
     }
     h1 em { font-style: italic; color: var(--accent); }
-    .lead { margin: 0 0 22px; color: var(--muted); font-size: 1.06rem; max-width: 58ch; }
+    .lead { margin: 0 0 22px; color: var(--muted); font-size: 1.05rem; max-width: 58ch; }
 
     .strip {
       display: grid;
@@ -219,39 +193,25 @@
       border-radius: 16px;
       border: 1px solid var(--line);
       background: var(--surface);
-      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
     }
     .strip-item strong { display: block; font-size: 1rem; }
     .strip-item span { font-size: 0.78rem; color: var(--muted); }
 
-    .video-hud {
-      padding: 12px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-    }
-    .video-hud label { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
-    .video-hud input[type="range"] { width: 120px; accent-color: var(--accent); }
-
     .photo-card {
-      border-radius: 26px;
+      border-radius: 24px;
       border: 1px solid var(--line);
       background: var(--surface);
-      box-shadow: var(--glow);
+      box-shadow: var(--shadow);
       padding: 16px;
       display: grid;
       gap: 12px;
     }
     .photo-viewport {
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--line);
-      background: var(--solid);
+      background: var(--bg);
       aspect-ratio: 16 / 10;
       cursor: zoom-in;
     }
@@ -264,34 +224,32 @@
     }
     @keyframes kenBurns {
       0% { transform: scale(1) translate3d(0, 0, 0); }
-      100% { transform: scale(1.07) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1.06) translate3d(-1.5%, -1%, 0); }
     }
 
-    section { padding: 54px 0; border-top: 1px solid var(--line); }
+    section { padding: 50px 0; border-top: 1px solid var(--line); }
     .sec-head { margin-bottom: 22px; }
     h2 {
       margin: 0;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.1rem, 4.1vw, 3.15rem);
+      font-size: clamp(2rem, 4vw, 3rem);
       line-height: 1.02;
       font-weight: 600;
     }
     .sec-sub { margin: 6px 0 0; color: var(--muted); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
     .card {
       border-radius: 22px;
       border: 1px solid var(--line);
       background: var(--surface);
-      box-shadow: var(--glow);
+      box-shadow: var(--shadow);
       padding: 20px;
       display: grid;
       gap: 10px;
       align-content: start;
-      transition: transform 0.22s ease, border-color 0.22s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .card svg {
       width: 100%;
       height: auto;
@@ -301,7 +259,7 @@
       cursor: zoom-in;
       display: block;
     }
-    .card h3 { margin: 0; font-size: 1.1rem; }
+    .card h3 { margin: 0; font-size: 1.08rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
@@ -325,7 +283,7 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: var(--solid);
+      background: var(--bg);
       text-transform: none;
       letter-spacing: normal;
       font-size: 0.94rem;
@@ -336,14 +294,14 @@
       padding: 14px;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: var(--solid);
+      background: var(--bg);
       font-family: "JetBrains Mono", monospace;
       font-size: 0.8rem;
       white-space: pre-wrap;
     }
 
     footer {
-      padding: 30px 0 56px;
+      padding: 28px 0 52px;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
@@ -359,4 +317,343 @@
       z-index: 90;
       display: none;
       place-items: center;
-      
+      padding: 20px;
+      background: rgba(8, 11, 16, 0.9);
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-box { max-width: 1020px; width: 100%; }
+    .lightbox-box img, .lightbox-box svg { width: 100%; max-height: 86vh; object-fit: contain; border-radius: 16px; background: #0f172a; }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 100;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--inv);
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-viewport img { animation: none; }
+      #bgCanvas { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="logo-vd.jpg" alt="Veridraft logo" onerror="this.style.display='none'" />
+        <span>
+          <strong>Veridraft</strong>
+          <small>100% Async · 48h SLA</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#ops">Ops</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#comparison">Async vs Sync</a>
+        <a href="#faq">FAQ</a>
+        <a href="#brief">Intake</a>
+      </nav>
+
+      <div class="controls">
+        <div class="switch" role="group" aria-label="Theme">
+          <button type="button" aria-pressed="true" data-theme="atelier">Atelier</button>
+          <button type="button" aria-pressed="false" data-theme="nocturne">Nocturne</button>
+        </div>
+        <button class="btn" type="button" id="copyEmail">Copy Email</button>
+        <a class="btn btn-primary" href="#brief">Start Brief</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" style="border-top:0">
+      <div>
+        <div class="eyebrow">Atelier Edition · Zero Calls · White-Label</div>
+        <h1>Editorial clarity, <em>delivered in 48h.</em></h1>
+        <p class="lead">
+          A 100% async Web3 documentation desk. Send raw token sheets, audits, or draft decks—receive executive briefs and partner-ready narratives settled 50/50 in USDC or USDT.
+        </p>
+        <div class="strip">
+          <div class="strip-item"><strong>48 Hours</strong><span>Guaranteed turnaround</span></div>
+          <div class="strip-item"><strong>50 / 50 Split</strong><span>USDC · USDT settlement</span></div>
+          <div class="strip-item"><strong>3 Chains</strong><span>Base · Arbitrum · Solana</span></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#brief">Configure 50/50 Brief</a>
+          <a class="btn" href="#ops">Inspect Visual Ops</a>
+        </div>
+      </div>
+
+      <aside class="photo-card">
+        <div class="photo-viewport" onclick="openLB('<img src=&quot;veridraft-before-after.jpg&quot; alt=&quot;Veridraft Before and After&quot; />')">
+          <img
+            src="veridraft-before-after.jpg"
+            alt="Veridraft Before and After brief transformation"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'code', textContent: 'Pending CDN cache: veridraft-before-after.jpg at root.' }))"
+          />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.8rem;color:var(--muted)">
+          <span>Before / After Board · Animated</span>
+          <span class="mono">veridraft-before-after.jpg</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="ops">
+      <div class="sec-head">
+        <h2>Operational &amp; Visual Proof</h2>
+        <p class="sec-sub">Click any diagram to inspect at full resolution.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <svg viewBox="0 0 600 250" role="img" aria-label="48h async pipeline" onclick="openLB(this.outerHTML)">
+            <rect width="600" height="250" fill="#0f172a" rx="12" />
+            <text x="28" y="40" fill="#f8fafc" font-size="16" font-weight="700">48h Async Pipeline (Zero Calls)</text>
+            <line x1="48" y1="134" x2="552" y2="134" stroke="#334155" stroke-width="3" />
+            <circle cx="96" cy="134" r="10" fill="#5eead4" />
+            <circle cx="300" cy="134" r="10" fill="#fbbf24" />
+            <circle cx="504" cy="134" r="10" fill="#34d399" />
+            <text x="48" y="98" fill="#5eead4" font-size="12" font-weight="700">H+00 · 50% IN</text>
+            <text x="48" y="174" fill="#cbd5e1" font-size="12">Brief &amp; docs locked</text>
+            <text x="252" y="98" fill="#fbbf24" font-size="12" font-weight="700">H+24 · AUDIT</text>
+            <text x="252" y="174" fill="#cbd5e1" font-size="12">Async pass &amp; framing</text>
+            <text x="448" y="98" fill="#34d399" font-size="12" font-weight="700">H+48 · 50% OUT</text>
+            <text x="448" y="174" fill="#cbd5e1" font-size="12">White-label handoff</text>
+          </svg>
+          <h3>Async Execution Cadence</h3>
+          <p>Structured intake, 24h midpoint verification, and editable handoff without live meetings.</p>
+        </article>
+
+        <article class="card">
+          <svg viewBox="0 0 600 250" role="img" aria-label="Tokenomics vesting map" onclick="openLB(this.outerHTML)">
+            <rect width="600" height="250" fill="#0f172a" rx="12" />
+            <text x="28" y="40" fill="#f8fafc" font-size="16" font-weight="700">Tokenomics &amp; Cliff Pressure</text>
+            <text x="28" y="84" fill="#cbd5e1" font-size="12">Ecosystem &amp; Sinks (45%)</text>
+            <rect x="28" y="94" width="440" height="18" rx="6" fill="#5eead4" />
+            <text x="28" y="140" fill="#cbd5e1" font-size="12">Contributors (20% · 12m cliff)</text>
+            <rect x="28" y="150" width="196" height="18" rx="6" fill="#fbbf24" />
+            <text x="28" y="196" fill="#cbd5e1" font-size="12">Investors &amp; Liquidity (35%)</text>
+            <rect x="28" y="206" width="340" height="18" rx="6" fill="#38bdf8" />
+          </svg>
+          <h3>Supply &amp; Unlock Diagnostics</h3>
+          <p>Highlights unlock cliffs, emission overhang, and sink durability before partner review.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="deliverables">
+      <div class="sec-head">
+        <h2>Core White-Label Deliverables</h2>
+        <p class="sec-sub">Scoped for protocols, funds, and advisory desks.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card"><span class="mono" style="color:var(--accent)">01 · $1,200</span><h3>Executive 1-Pager</h3><p>Thesis, wedge, architecture summary, and partner TL;DR.</p></article>
+        <article class="card"><span class="mono" style="color:var(--accent)">02 · $1,600</span><h3>Tokenomics Audit</h3><p>Vesting schedules, cliff clustering, sinks, and dilution notes.</p></article>
+        <article class="card"><span class="mono" style="color:var(--accent)">03 · $2,200</span><h3>Investor Memo Deck</h3><p>5-act narrative sequence, KPI framing, and diligence responses.</p></article>
+        <article class="card"><span class="mono" style="color:var(--accent)">04 · ADD-ON</span><h3>Data-Room Index</h3><p>Clean documentation map ready for VCs, grants, or auditors.</p></article>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="sec-head">
+        <h2>Async Desk vs. Traditional Agencies</h2>
+        <p class="sec-sub">Built for speed, privacy, and verifiable milestones.</p>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table>
+          <thead><tr><th>Dimension</th><th>Veridraft Async</th><th>Traditional Agency</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Coordination</strong></td><td>100% async written briefs</td><td>Recurring status calls</td></tr>
+            <tr><td><strong>Turnaround</strong></td><td>48h guaranteed window</td><td>2–6 weeks onboarding</td></tr>
+            <tr><td><strong>Attribution</strong></td><td>White-label by default</td><td>Case-study lock-ins</td></tr>
+            <tr><td><strong>Settlement</strong></td><td>50/50 USDC · USDT</td><td>Retainers &amp; wire delays</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <h2>Operational FAQ</h2>
+        <p class="sec-sub">Direct answers before you lock a slot.</p>
+      </div>
+      <div class="grid-2">
+        <details open><summary>Are there any voice or video calls?</summary><p>No. Intake, revisions, and handoff are 100% async via written briefs and links.</p></details>
+        <details><summary>Which stablecoins and chains are supported?</summary><p>USDC and USDT on Base, Arbitrum, and Solana—split 50% upfront and 50% on delivery.</p></details>
+        <details><summary>Is attribution required on final deliverables?</summary><p>No. All outputs are white-label and ready for internal data rooms or client handoff.</p></details>
+        <details><summary>How do I start immediately?</summary><p>Use the estimator below to copy your brief or email veridraft@proton.me directly.</p></details>
+      </div>
+    </section>
+
+    <section id="brief">
+      <div class="sec-head">
+        <h2>Async Brief &amp; 50/50 Estimator</h2>
+        <p class="sec-sub">Direct intake to veridraft@proton.me.</p>
+      </div>
+      <div class="builder">
+        <form class="card">
+          <label class="field">Deliverable Scope
+            <select id="scope">
+              <option value="1200">Executive 1-Pager &amp; Litepaper ($1,200)</option>
+              <option value="1600">Tokenomics &amp; Vesting Audit ($1,600)</option>
+              <option value="2200">Investor &amp; Grant Memo ($2,200)</option>
+            </select>
+          </label>
+          <label class="field">Settlement Network
+            <select id="chain">
+              <option>Base (USDC / USDT)</option>
+              <option>Arbitrum (USDC / USDT)</option>
+              <option>Solana (USDC / USDT)</option>
+            </select>
+          </label>
+          <label class="field">Links &amp; Constraints
+            <textarea id="notes" rows="4" placeholder="Doc links, unlock cliffs, target audience, NDA note..."></textarea>
+          </label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" type="button" id="copyBrief">Copy Async Brief</button>
+            <a class="btn" id="mailLink" href="mailto:veridraft@proton.me">Open Mail</a>
+          </div>
+        </form>
+        <div class="card">
+          <div class="kv"><span>Total Estimate</span><strong id="kTotal">$1,200</strong></div>
+          <div class="kv"><span>50% Upfront</span><strong id="kA">$600</strong></div>
+          <div class="kv"><span>50% Delivery</span><strong id="kB">$600</strong></div>
+          <div class="code" id="preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div><strong>VERIDRAFT</strong> · 100% Async · 48h Turnaround · White-Label</div>
+    <div class="mono">veridraft@proton.me</div>
+  </footer>
+
+  <div class="lightbox" id="lb" onclick="closeLB()"><div class="lightbox-box" id="lbBox" onclick="event.stopPropagation()"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    try {
+      const EMAIL = "veridraft@proton.me";
+
+      const modeBtns = [...document.querySelectorAll(".switch button")];
+      modeBtns.forEach((b) => b.addEventListener("click", () => {
+        document.documentElement.dataset.theme = b.dataset.theme;
+        modeBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      }));
+
+      const canvas = document.getElementById("bgCanvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      const pointer = { x: 0.5, y: 0.35 };
+      addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX / Math.max(1, innerWidth);
+        pointer.y = e.clientY / Math.max(1, innerHeight);
+      }, { passive: true });
+
+      function resize() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        canvas.width = Math.floor(innerWidth * dpr);
+        canvas.height = Math.floor(innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      addEventListener("resize", resize);
+
+      let phase = 0;
+      function drawBg() {
+        if (ctx) {
+          const isNight = document.documentElement.dataset.theme === "nocturne";
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          ctx.strokeStyle = isNight ? "rgba(94,234,212,0.16)" : "rgba(15,118,110,0.16)";
+          ctx.lineWidth = 1.4;
+          for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            for (let x = 0; x <= innerWidth; x += 28) {
+              const y = innerHeight * (0.26 + i * 0.23) + Math.sin(x * 0.005 + phase + i) * 24 + (pointer.y - 0.5) * 28;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          phase += 0.016;
+        }
+        requestAnimationFrame(drawBg);
+      }
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) drawBg();
+
+      const progress = document.getElementById("progress");
+      addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.setProperty("--p", `${max > 0 ? (scrollY / max) * 100 : 0}%`);
+      }, { passive: true });
+
+      const scope = document.getElementById("scope");
+      const chain = document.getElementById("chain");
+      const notes = document.getElementById("notes");
+      const preview = document.getElementById("preview");
+      const mailLink = document.getElementById("mailLink");
+
+      function sync() {
+        const total = Number(scope.value || 1200);
+        const half = Math.round(total / 2);
+        const label = scope.options[scope.selectedIndex].text;
+        const net = chain.value;
+        const txt = notes.value.trim() || "Attach links/docs in async reply.";
+        document.getElementById("kTotal").textContent = `$${total.toLocaleString()}`;
+        document.getElementById("kA").textContent = `$${half.toLocaleString()}`;
+        document.getElementById("kB").textContent = `$${half.toLocaleString()}`;
+        const body = [
+          "VERIDRAFT — ASYNC BRIEF",
+          `Scope: ${label}`,
+          "Turnaround: 48h (100% async, white-label)",
+          `Settlement: 50% ($${half.toLocaleString()}) upfront / 50% ($${half.toLocaleString()}) on delivery — ${net}`,
+          `Notes: ${txt}`
+        ].join("\n");
+        preview.textContent = body;
+        mailLink.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Async Brief — ${label}`)}&body=${encodeURIComponent(body)}`;
+      }
+      [scope, chain, notes].forEach((el) => el.addEventListener("input", sync));
+      sync();
+
+      const toast = document.getElementById("toast");
+      let tTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(tTimer);
+        tTimer = setTimeout(() => toast.classList.remove("show"), 2100);
+      }
+      async function copy(text, msg) {
+        try { await navigator.clipboard.writeText(text); showToast(msg); }
+        catch { showToast("Copy manually from box"); }
+      }
+      document.getElementById("copyEmail").addEventListener("click", () => copy(EMAIL, "Copied veridraft@proton.me"));
+      document.getElementById("copyBrief").addEventListener("click", () => copy(preview.textContent, "Async brief copied"));
+
+      const lb = document.getElementById("lb");
+      const lbBox = document.getElementById("lbBox");
+      function openLB(html) { lbBox.innerHTML = html; lb.classList.add("open"); }
+      function closeLB() { lb.classList.remove("open"); lbBox.innerHTML = ""; }
+      addEventListener("keydown", (e) => { if (e.key === "Escape") closeLB(); });
+    } catch {}
+  </script>
+</body>
+</html>
