@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VERIDRAFT — Async Web3 Documentation Desk</title>
-  <meta name="description" content="100% async Web3 documentation desk. 48h turnaround on teardowns, litepapers, tokenomics clarity, and investor briefs. 50/50 USDC/USDT." />
+  <meta name="description" content="100% async Web3 documentation desk. 48h turnaround on teardowns, litepapers, investor briefs, and daily site monitoring retainers. 50/50 USDC/USDT." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -239,6 +239,7 @@
     .sec-sub { margin: 6px 0 0; color: var(--muted); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
     .card {
       border-radius: 22px;
@@ -250,6 +251,7 @@
       gap: 10px;
       align-content: start;
     }
+    .card.featured { border-color: var(--accent); }
     .card svg {
       width: 100%;
       height: auto;
@@ -261,6 +263,22 @@
     }
     .card h3 { margin: 0; font-size: 1.08rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
+
+    .expect-box {
+      margin-top: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+    .expect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .expect-step { padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); }
+    .expect-step strong { display: block; font-size: 0.94rem; margin-bottom: 4px; }
+    .expect-step span { font-size: 0.88rem; color: var(--muted); }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
@@ -365,6 +383,7 @@
       <nav class="nav-links" aria-label="Sections">
         <a href="#ops">Ops</a>
         <a href="#deliverables">Deliverables</a>
+        <a href="#retainers">Monthly Plans</a>
         <a href="#comparison">Async vs Sync</a>
         <a href="#faq">FAQ</a>
         <a href="#brief">Intake</a>
@@ -387,16 +406,16 @@
         <div class="eyebrow">Atelier Edition · Zero Calls · White-Label</div>
         <h1>Editorial clarity, <em>delivered in 48h.</em></h1>
         <p class="lead">
-          A 100% async Web3 documentation desk. Send raw token sheets, audits, or draft decks—receive executive briefs and partner-ready narratives settled 50/50 in USDC or USDT.
+          A 100% async Web3 documentation desk. Book a 48h brief or lock a monthly retainer with daily site health checks and continuous optimization—settled 50/50 in USDC or USDT.
         </p>
         <div class="strip">
           <div class="strip-item"><strong>48 Hours</strong><span>Guaranteed turnaround</span></div>
-          <div class="strip-item"><strong>50 / 50 Split</strong><span>USDC · USDT settlement</span></div>
+          <div class="strip-item"><strong>Daily Check</strong><span>Site health &amp; polish</span></div>
           <div class="strip-item"><strong>3 Chains</strong><span>Base · Arbitrum · Solana</span></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="#brief">Configure 50/50 Brief</a>
-          <a class="btn" href="#ops">Inspect Visual Ops</a>
+          <a class="btn btn-primary" href="#brief">Configure 50/50 Plan</a>
+          <a class="btn" href="#retainers">What Retainers Include</a>
         </div>
       </div>
 
@@ -460,7 +479,7 @@
 
     <section id="deliverables">
       <div class="sec-head">
-        <h2>Core White-Label Deliverables</h2>
+        <h2>One-Time White-Label Deliverables</h2>
         <p class="sec-sub">Scoped for protocols, funds, and advisory desks · 1 async revision cycle included.</p>
       </div>
       <div class="grid-4">
@@ -468,6 +487,70 @@
         <article class="card"><span class="mono" style="color:var(--accent)">02 · $1,200</span><h3>Executive 1-Pager &amp; Litepaper</h3><p>Core thesis, architecture summary, and partner-ready framing.</p></article>
         <article class="card"><span class="mono" style="color:var(--accent)">03 · $2,600</span><h3>Investor, Grant Memo &amp; Data-Room</h3><p>5-act narrative sequence, KPI framing, diligence notes, and room index.</p></article>
         <article class="card"><span class="mono" style="color:var(--accent)">04 · SCOPE RULE</span><h3>Revision Boundaries</h3><p>1 async polish round included per brief; full rewrites quoted separately.</p></article>
+      </div>
+    </section>
+
+    <section id="retainers">
+      <div class="sec-head">
+        <h2>Monthly Retainers — Daily Site Check &amp; Optimization</h2>
+        <p class="sec-sub">Continuous async monitoring (uptime, broken links, mobile speed) + targeted copy &amp; doc updates.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="mono" style="color:var(--accent)">PLAN A · $900 / MO</span>
+          <h3>Desk Pulse</h3>
+          <p>Baseline daily checks and light maintenance for lean teams.</p>
+          <ul class="list">
+            <li>Daily uptime, SSL &amp; broken-link check</li>
+            <li>Weekly async health digest</li>
+            <li>2 targeted copy/layout optimizations / mo</li>
+          </ul>
+        </article>
+        <article class="card featured">
+          <span class="mono" style="color:var(--accent-2)">PLAN B · $1,650 / MO</span>
+          <h3>Desk Guard</h3>
+          <p>Active daily monitoring plus ongoing docs &amp; landing optimization.</p>
+          <ul class="list">
+            <li>Everything in Desk Pulse + mobile CWV audit</li>
+            <li>48h SLA on changelogs &amp; release notes</li>
+            <li>Up to 6 doc/page optimizations / mo</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="mono" style="color:var(--accent)">PLAN C · $2,900 / MO</span>
+          <h3>Desk Partner</h3>
+          <p>Dedicated white-label desk for fast-shipping protocols &amp; funds.</p>
+          <ul class="list">
+            <li>Daily monitoring + priority 24–48h updates</li>
+            <li>Monthly tokenomics &amp; data-room refresh</li>
+            <li>White-label multi-page &amp; deck support</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="expect-box">
+        <div>
+          <h3 style="margin:0;font-size:1.12rem">What to expect on a monthly subscription</h3>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:0.92rem">Clear boundaries before day one—zero calls, predictable async cadence.</p>
+        </div>
+        <div class="expect-grid">
+          <div class="expect-step">
+            <strong>1. Day-0 Async Onboarding</strong>
+            <span>Share site URL, doc links, and optional PR/repo access. 50% USDC/USDT opens the cycle; 50% settles at mid-cycle/handoff.</span>
+          </div>
+          <div class="expect-step">
+            <strong>2. Daily Checks &amp; Digests</strong>
+            <span>Automated + manual checks on availability, redirects, mobile rendering, and broken links, summarized in written digests.</span>
+          </div>
+          <div class="expect-step">
+            <strong>3. Scoped Optimizations</strong>
+            <span>Targeted copy, hierarchy, metadata, and documentation fixes—never full product rewrites or unquoted feature builds.</span>
+          </div>
+          <div class="expect-step">
+            <strong>4. Pause or Switch Anytime</strong>
+            <span>Cancel, pause, or change tiers before the next billing cycle starts via email to veridraft@proton.me.</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -482,7 +565,7 @@
           <tbody>
             <tr><td><strong>Coordination</strong></td><td>100% async written briefs</td><td>Recurring status calls</td></tr>
             <tr><td><strong>Turnaround</strong></td><td>48h guaranteed window</td><td>2–6 weeks onboarding</td></tr>
-            <tr><td><strong>Attribution</strong></td><td>White-label by default</td><td>Case-study lock-ins</td></tr>
+            <tr><td><strong>Site Care</strong></td><td>Daily checks + scoped polish</td><td>Ad-hoc tickets</td></tr>
             <tr><td><strong>Settlement</strong></td><td>50/50 USDC · USDT</td><td>Retainers &amp; wire delays</td></tr>
           </tbody>
         </table>
@@ -495,10 +578,10 @@
         <p class="sec-sub">Direct answers before you lock a slot.</p>
       </div>
       <div class="grid-2">
-        <details open><summary>Are there any voice or video calls?</summary><p>No. Intake, revisions, and handoff are 100% async via written briefs and links.</p></details>
-        <details><summary>Which stablecoins and chains are supported?</summary><p>USDC and USDT on Base, Arbitrum, and Solana—split 50% upfront and 50% on delivery.</p></details>
+        <details open><summary>What does "daily site optimization" actually cover?</summary><p>Daily automated/manual health checks (uptime, links, mobile rendering) paired with scoped copy, metadata, and documentation improvements—not full product rewrites or 24/7 incident on-call.</p></details>
+        <details><summary>Are monthly retainers also 50/50 USDC/USDT?</summary><p>Yes. 50% at cycle start and 50% at mid-month/handoff on Base, Arbitrum, or Solana, with zero calls.</p></details>
+        <details><summary>Can I pause or switch plans?</summary><p>Yes, before the next billing cycle starts via async email to veridraft@proton.me.</p></details>
         <details><summary>Is attribution required on final deliverables?</summary><p>No. All outputs are white-label and ready for internal data rooms or client handoff.</p></details>
-        <details><summary>What is included in revisions?</summary><p>One async polish pass is included per deliverable; major scope pivots start a new brief.</p></details>
       </div>
     </section>
 
@@ -509,12 +592,14 @@
       </div>
       <div class="builder">
         <form class="card">
-          <label class="field">Deliverable Scope
-            <select id="scope">
-              <option value="650">Async Teardown &amp; Clarity Audit ($650)</option>
-              <option value="1200" selected>Executive 1-Pager &amp; Litepaper ($1,200)</option>
-              <option value="2600">Investor, Grant Memo &amp; Data-Room ($2,600)</option>
+          <label class="field">Billing Cadence
+            <select id="cadence">
+              <option value="one-time" selected>One-Time 48h Brief</option>
+              <option value="monthly">Monthly Retainer (Daily Check + Optimization)</option>
             </select>
+          </label>
+          <label class="field">Scope / Plan
+            <select id="scope"></select>
           </label>
           <label class="field">Settlement Network
             <select id="chain">
@@ -523,8 +608,8 @@
               <option>Solana (USDC / USDT)</option>
             </select>
           </label>
-          <label class="field">Links &amp; Constraints
-            <textarea id="notes" rows="4" placeholder="Doc links, unlock cliffs, target audience, NDA note..."></textarea>
+          <label class="field">Site URL, Links &amp; Constraints
+            <textarea id="notes" rows="4" placeholder="Site URL, doc links, unlock cliffs, target audience, NDA note..."></textarea>
           </label>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn btn-primary" type="button" id="copyBrief">Copy Async Brief</button>
@@ -534,7 +619,7 @@
         <div class="card">
           <div class="kv"><span>Total Estimate</span><strong id="kTotal">$1,200</strong></div>
           <div class="kv"><span>50% Upfront</span><strong id="kA">$600</strong></div>
-          <div class="kv"><span>50% Delivery</span><strong id="kB">$600</strong></div>
+          <div class="kv"><span>50% Delivery / Cycle</span><strong id="kB">$600</strong></div>
           <div class="code" id="preview"></div>
         </div>
       </div>
@@ -542,7 +627,7 @@
   </main>
 
   <footer class="wrap">
-    <div><strong>VERIDRAFT</strong> · 100% Async · 48h Turnaround · White-Label</div>
+    <div><strong>VERIDRAFT</strong> · 100% Async · 48h SLA · Daily Site Care · White-Label</div>
     <div class="mono">veridraft@proton.me</div>
   </footer>
 
@@ -605,31 +690,55 @@
         progress.style.setProperty("--p", `${max > 0 ? (scrollY / max) * 100 : 0}%`);
       }, { passive: true });
 
+      const OPTIONS = {
+        "one-time": [
+          { value: 650, label: "Async Teardown & Clarity Audit ($650)" },
+          { value: 1200, label: "Executive 1-Pager & Litepaper ($1,200)" },
+          { value: 2600, label: "Investor, Grant Memo & Data-Room ($2,600)" }
+        ],
+        monthly: [
+          { value: 900, label: "Desk Pulse — Daily check + 2 updates ($900/mo)" },
+          { value: 1650, label: "Desk Guard — Daily check + 6 updates ($1,650/mo)" },
+          { value: 2900, label: "Desk Partner — Priority care + refresh ($2,900/mo)" }
+        ]
+      };
+
+      const cadence = document.getElementById("cadence");
       const scope = document.getElementById("scope");
       const chain = document.getElementById("chain");
       const notes = document.getElementById("notes");
       const preview = document.getElementById("preview");
       const mailLink = document.getElementById("mailLink");
 
+      function populateScope(keepIndex = 1) {
+        const list = OPTIONS[cadence.value] || OPTIONS["one-time"];
+        scope.innerHTML = list.map((o) => `<option value="${o.value}">${o.label}</option>`).join("");
+        scope.selectedIndex = Math.min(keepIndex, list.length - 1);
+      }
+
       function sync() {
         const total = Number(scope.value || 1200);
         const half = Math.round(total / 2);
-        const label = scope.options[scope.selectedIndex].text;
+        const label = scope.options[scope.selectedIndex]?.text || "";
         const net = chain.value;
-        const txt = notes.value.trim() || "Attach links/docs in async reply.";
-        document.getElementById("kTotal").textContent = `$${total.toLocaleString()}`;
+        const isMonthly = cadence.value === "monthly";
+        const txt = notes.value.trim() || "Attach site URL, links/docs, and constraints in async reply.";
+        document.getElementById("kTotal").textContent = isMonthly ? `$${total.toLocaleString()}/mo` : `$${total.toLocaleString()}`;
         document.getElementById("kA").textContent = `$${half.toLocaleString()}`;
         document.getElementById("kB").textContent = `$${half.toLocaleString()}`;
         const body = [
-          "VERIDRAFT — ASYNC BRIEF",
+          `VERIDRAFT — ${isMonthly ? "MONTHLY RETAINER" : "ASYNC BRIEF"}`,
           `Scope: ${label}`,
-          "Turnaround: 48h (100% async, white-label, 1 revision pass)",
+          isMonthly ? "Cadence: Daily health checks + scoped optimization + async digest (100% async, white-label)" : "Turnaround: 48h (100% async, white-label, 1 revision pass)",
           `Settlement: 50% ($${half.toLocaleString()}) upfront / 50% ($${half.toLocaleString()}) on delivery — ${net}`,
           `Notes: ${txt}`
         ].join("\n");
         preview.textContent = body;
-        mailLink.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Async Brief — ${label}`)}&body=${encodeURIComponent(body)}`;
+        mailLink.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Veridraft — ${label}`)}&body=${encodeURIComponent(body)}`;
       }
+
+      populateScope(1);
+      cadence.addEventListener("change", () => { populateScope(0); sync(); });
       [scope, chain, notes].forEach((el) => el.addEventListener("input", sync));
       sync();
 
